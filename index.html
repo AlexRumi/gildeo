@@ -343,6 +343,42 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
   .day{grid-template-columns:78px 1fr}
   h1{font-size:22px}
 }
+/* por hacer y ayudantes */
+.pendok{background:var(--olive-soft);color:var(--olive);border-radius:12px;padding:12px;font-size:14px;font-weight:500;line-height:1.35}
+.ayu{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:10px;align-items:center;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+.ayu .nm{font-weight:700;font-size:15px}
+.ayu .r,.ayr .r{font-size:13px;color:var(--muted);margin-top:2px}
+.ayu .h{font-family:Fraunces,serif;font-size:20px;color:var(--olive);white-space:nowrap}
+.ayr{padding:10px 0;border-top:1px solid var(--line)}
+.ayr:first-child{border-top:0}
+.ayt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ayt .nm{font-weight:600;font-size:15px;min-width:0}
+.ayt .h{font-family:Fraunces,serif;font-size:20px;white-space:nowrap}
+.ayr.tot .nm{color:var(--muted)}
+.chip.ay{background:#f0eadc;color:var(--ink)}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.names button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font:600 14px "DM Sans";cursor:pointer;color:var(--ink)}
+.names button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+/* contadores de ayudantes */
+.hlist{margin-top:16px;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+.hlist h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.hrow:first-of-type{border-top:0}
+.hrow .nm{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.hrow .r{font-size:12.5px;color:var(--muted);margin-top:1px}
+.hrow .hc{font-family:Fraunces,serif;font-size:21px;color:var(--olive);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hrow.off .hc,.hrow.pz .hc{color:var(--muted)}
+.hrow.off .nm{color:var(--muted)}
+.hb{display:flex;gap:6px}
+.hb button{border:0;border-radius:10px;height:42px;min-width:44px;padding:0 10px;font:700 13px "DM Sans";cursor:pointer;background:var(--olive-soft);color:var(--olive);white-space:nowrap}
+.hb button.se{background:var(--pepper-soft);color:var(--pepper)}
+.hlist .link{margin-top:8px}
+.hinfo{border:0;background:none;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.hinfo u{color:var(--olive);font-weight:600}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rv:first-of-type{border-top:0}
+.rv .nm{font-weight:700;font-size:15px}
+.rv .r{font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -363,6 +399,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
   <section id="v-registrar">
     <div id="backupBanner"></div>
     <div class="card timer" id="timerCard"></div>
+    <div class="card" id="pendCard"></div>
 
     <div class="card" id="formCard">
       <h2 id="formTitle">Añadir jornada</h2>
@@ -391,6 +428,10 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
       <div id="gList"></div>
       <button class="btn light" id="gAdd" type="button">+ Añadir gilda</button>
 
+      <h3>¿Te ha ayudado alguien?</h3>
+      <div id="aList"></div>
+      <button class="btn light" id="aAdd" type="button">+ Añadir ayudante</button>
+
       <h3>Nota (opcional)</h3>
       <input id="fNota" placeholder="Ej.: pedido para el puesto, se acabó el boquerón…">
 
@@ -418,6 +459,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
     <div class="stats" id="wStats"></div>
     <div class="card cobro" id="wCobro"></div>
     <div class="card"><div id="wDays"></div></div>
+    <div class="card hide" id="wAyuCard"><h2>Ayudantes</h2><div id="wAyu"></div></div>
     <div class="card"><h2>Cubos por tipo</h2><div id="wTipos"></div></div>
   </section>
 
@@ -432,6 +474,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
     <button class="btn light big" id="mResumen" style="margin-bottom:12px">📋 Resumen del mes</button>
     <div class="card"><h2>Calendario</h2><div class="cal" id="mCal"></div></div>
     <div class="card"><h2>Por semanas</h2><div id="mWeeks"></div></div>
+    <div class="card hide" id="mAyuCard"><h2>Ayudantes</h2><div id="mAyu"></div></div>
     <div class="card"><h2>Cubos por tipo</h2><div id="mTipos"></div></div>
   </section>
 
@@ -467,6 +510,15 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
     <div class="card">
       <h2>Resúmenes mensuales</h2>
       <div id="mesesList"></div>
+    </div>
+    <div class="card">
+      <h2>Ayudantes</h2>
+      <p class="sub" style="margin-top:-6px">Las personas que te echan una mano. Se añaden solas cuando las apuntas en una jornada.</p>
+      <div id="ayList"></div>
+      <div class="tipo" style="margin-top:12px">
+        <input id="ayNew" placeholder="Nombre, p. ej. Pablo">
+        <button class="btn" id="ayAdd">Añadir</button>
+      </div>
     </div>
     <div class="card">
       <div class="thead"><h2>Tipos de gilda</h2><button class="btn light" id="tOrden" type="button">↕ Ordenar</button></div>
@@ -533,7 +585,7 @@ const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábad
 const DIAS_C = ["D","L","M","X","J","V","S"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
-const S = { jornadas: [], tipos: DEFAULT_TIPOS.slice(), tiposArch: [], activo: null, pagos: {}, avisos: {}, dibujos: {}, imagenes: null, cubos: null, imgCubos: null };
+const S = { jornadas: [], tipos: DEFAULT_TIPOS.slice(), tiposArch: [], activo: null, pagos: {}, avisos: {}, dibujos: {}, imagenes: null, cubos: null, imgCubos: null, pendientes: [], ayudantes: [] };
 let db = null, mode = "loading";
 
 const $ = id => document.getElementById(id);
@@ -561,7 +613,7 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
 
 /* ---------- almacenamiento: nube (db) o local ---------- */
 const LKEY = "gildas-v1";
-function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; } }catch(e){} }
+function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; S.pendientes=Array.isArray(d.pendientes)?d.pendientes:[]; S.ayudantes=Array.isArray(d.ayudantes)?d.ayudantes:[]; } }catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify(S)); }catch(e){} }
 
 async function retry(fn){ try{ return await fn(); }catch(e){ if(e && e.code==="unavailable"){ await new Promise(r=>setTimeout(r,500+Math.random()*800)); return fn(); } throw e; } }
@@ -603,6 +655,8 @@ const store = {
       if(Array.isArray(data.cubos)&&data.cubos.length&&data.cubos.every(c=>"grupo" in c)) S.cubos=data.cubos;
       if(Array.isArray(data.imgCubos)){ S.imgCubos=data.imgCubos; S.basesCubosVistas=data.basesCubosVistas||null; }
       if(Array.isArray(data.tiposArch)) S.tiposArch=[...new Set([...(S.tiposArch||[]),...data.tiposArch])];
+      if(Array.isArray(data.ayudantes)) S.ayudantes=[...new Set([...(S.ayudantes||[]),...data.ayudantes])];
+      if(Array.isArray(data.pendientes)&&!(S.pendientes||[]).length) S.pendientes=data.pendientes;
       syncBases(); quitarGildaNombres();
       saveLocal(); renderAll(); refreshSelects(); return;
     }
@@ -691,9 +745,11 @@ function terminarEn(end){
   $("fFin").value = hhmm(end);
   $("fPausa").value = pz || "";
   updateCalc();
+  F.ayu=ayuDeActivo(a,end); renderARows();
+  const np=pasarPendientes();
   store.setActivo(null).catch(failMsg);
   $("formCard").scrollIntoView({behavior:"smooth"});
-  toast("Apunta las gildas y guarda");
+  toast(np?"Revisa las gildas y guarda":"Apunta las gildas y guarda");
 }
 
 function renderTimer(){
@@ -704,7 +760,7 @@ function renderTimer(){
     c.innerHTML = `<div class="sub" style="margin-bottom:10px">¿Te pones ahora con las gildas?</div>
       <button class="btn big" id="tStart">▶ Empezar ahora</button>
       <div class="sub" style="margin-top:10px">Al terminar, la app calcula el tiempo sola.</div>`;
-    $("tStart").onclick = ()=> store.setActivo({inicio:new Date().toISOString(), pausas:[], pausadoDesde:null}).then(()=>toast("¡A darle! Cronómetro en marcha")).catch(failMsg);
+    $("tStart").onclick = ()=> abrirEmpezar(false);
     return;
   }
   const a=S.activo, ini=new Date(a.inicio), enPausa=!!a.pausadoDesde;
@@ -723,6 +779,7 @@ function renderTimer(){
       <button class="btn light" id="tPause">${enPausa?"▶ Seguir":"⏸ Pausar"}</button>
       <button class="btn red" id="tStop">■ Terminar</button>
     </div>
+    ${ayuTimerHTML(a)}
     <button class="link" id="tCancel">Descartar cronómetro</button>`;
   tick();
   $("tPause").onclick = ()=>{
@@ -732,14 +789,14 @@ function renderTimer(){
       : {...a, pausadoDesde:now};
     store.setActivo(n).then(()=>toast(enPausa?"Seguimos 💪":"Pausa. El tiempo no cuenta")).catch(failMsg);
   };
-  $("tStop").onclick = ()=> terminarEn(new Date());
+  $("tStop").onclick = ()=> terminarConRevision(new Date());
   if(avisoMostrado) $("tOlvGo").onclick = ()=>{
     const v=$("tOlvFin").value; if(!v) return toast("Pon la hora a la que terminaste");
     const [h,m]=v.split(":").map(Number);
     const end=new Date(ini); end.setHours(h,m,0,0);
     if(end<=ini) end.setDate(end.getDate()+1);
     if(end>new Date()) return toast("Esa hora aún no ha llegado");
-    terminarEn(end);
+    terminarConRevision(end);
   };
   let armed=false;
   $("tCancel").onclick = e=>{
@@ -748,10 +805,12 @@ function renderTimer(){
   };
 }
 function tick(){
+  if(aplicarSalidas()) return;
   if(S.activo && olvidado()!==avisoMostrado) return renderTimer();
   const el=$("tClock"); if(!el||!S.activo) return;
   const s=Math.floor(trabajadoMs(S.activo,new Date())/1000);
   el.textContent = `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
+  (S.activo.ayu||[]).forEach((h,i)=>{ const e=$("hC"+i); if(e) e.textContent=reloj(trabajadoMs(h, h.fin?new Date(h.fin):new Date())); });
 }
 setInterval(tick,1000);
 
@@ -908,7 +967,7 @@ const icono = c => cuboPic(c) ? `<span class="ic">${cuboPic(c)}</span>` : "";
 
 
 /* ---------- formulario ---------- */
-let F = { id:null, modo:"horas", gildas:[] };
+let F = { id:null, modo:"horas", gildas:[], ayu:[] };
 
 function setModo(m){
   F.modo=m;
@@ -946,7 +1005,7 @@ function renderGRows(){
       <button class="x" data-i="${i}" aria-label="Quitar">×</button></div>`;
   }).join("") : `<div class="empty" style="padding-bottom:10px">Toca «Añadir gilda» para apuntar lo que has hecho.</div>`;
 }
-function refreshSelects(){ renderGRows(); if(!galTipo && !$("pickOv").classList.contains("hide")) renderPicker(); }
+function refreshSelects(){ renderGRows(); renderPend(); if(!galTipo && !$("pickOv").classList.contains("hide")) renderPicker(); }
 $("gList").addEventListener("click", e=>{
   const x=e.target.closest(".x");
   if(x){ F.gildas.splice(+x.dataset.i,1); renderGRows(); return; }
@@ -1015,10 +1074,11 @@ function borrarImagen(k,id){
   if(k==="g"){ for(const t in S.dibujos) if(S.dibujos[t]===id) delete S.dibujos[t]; }
   else S.cubos=cubosLista().map(c=>c.img===id?{...c, img:""}:c);
 }
-function abrirPicker(k){
-  galTipo=null; verImg=null;
-  const g = k!=null ? F.gildas[k] : null;
-  P = { k, tipo:g?g.tipo:null, cubo:g&&g.cubo?cuboId(g.cubo):null, n:g?(Number(g.cubos)||1):1 };
+function abrirPicker(k, dest){
+  galTipo=null; verImg=null; dest=dest||"form";
+  const L = dest==="pend" ? (S.pendientes||[]) : F.gildas;
+  const g = k!=null ? L[k] : null;
+  P = { k, dest, tipo:g?g.tipo:null, cubo:g&&g.cubo?cuboId(g.cubo):null, n:g?(Number(g.cubos)||1):1 };
   P.paso = g ? (P.cubo ? 3 : 2) : 1;
   renderPicker(); $("pickSheet").scrollTop=0;
   $("pickOv").classList.remove("hide"); document.body.style.overflow="hidden";
@@ -1038,7 +1098,7 @@ function renderPicker(){
   else cuerpo = elegido + `<div class="step big3"><button id="pMenos" aria-label="Menos">−</button><div class="v">${fmtCubos(P.n)}</div><button id="pMas" aria-label="Más">+</button></div>
     <div class="pfoot"><button class="btn" id="pOk" style="width:100%;padding:16px;font-size:17px">${P.k!=null?"Guardar cambio":`Añadir ${fmtCubos(P.n)} × ${esc(cuboFull(c).toLowerCase())}`}</button></div>`;
   $("pickSheet").innerHTML = `
-    <div class="hd">${paso>1?`<button class="back" id="pBack">‹ Atrás</button>`:`<h2 style="margin:0">${P.k!=null?"Cambiar gilda":"Añadir gilda"}</h2>`}<button class="close" id="pClose" aria-label="Cerrar">×</button></div>
+    <div class="hd">${paso>1?`<button class="back" id="pBack">‹ Atrás</button>`:`<h2 style="margin:0">${P.k!=null?"Cambiar gilda":(P.dest==="pend"?"Añadir pendiente":"Añadir gilda")}</h2>`}<button class="close" id="pClose" aria-label="Cerrar">×</button></div>
     <div class="pasos">${[1,2,3].map(i=>`<span class="${i<=paso?"on":""}"></span>`).join("")}</div>
     <h2 style="margin:0 0 12px">${paso}. ${titulo}</h2>
     ${cuerpo}`;
@@ -1072,20 +1132,22 @@ $("pickSheet").addEventListener("click", e=>{
   if(t.closest("#pMas")){ P.n = P.n<1 ? 1 : Math.min(99,P.n+1); renderPicker(); return; }
   if(t.closest("#pOk") && P.tipo && P.cubo){
     const item={tipo:P.tipo, cubo:P.cubo, cuboN:cuboFull(cuboDe(P.cubo)), cubos:P.n};
-    if(P.k!=null) F.gildas[P.k]=item;
-    else { const ex=F.gildas.find(x=>x.tipo===P.tipo&&cuboId(x.cubo)===P.cubo); if(ex) ex.cubos=(Number(ex.cubos)||0)+P.n; else F.gildas.push(item); }
-    cerrarPicker(); renderGRows();
-    toast(P.k!=null?"Gilda cambiada":`Añadido: ${fmtCubos(P.n)} × ${P.tipo}`);
+    const pend=P.dest==="pend", L = pend ? (S.pendientes=S.pendientes||[]) : F.gildas;
+    if(P.k!=null) L[P.k]=item;
+    else { const ex=L.find(x=>x.tipo===P.tipo&&cuboId(x.cubo||"")===P.cubo); if(ex) ex.cubos=(Number(ex.cubos)||0)+P.n; else L.push(item); }
+    cerrarPicker();
+    if(pend){ saveLocal(); renderPend(); } else renderGRows();
+    toast(P.k!=null?"Gilda cambiada":`${pend?"Por hacer":"Añadido"}: ${fmtCubos(P.n)} × ${P.tipo}`);
   }
 });
 $("pickOv").addEventListener("click", e=>{ if(e.target.id==="pickOv") cerrarPicker(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("pickOv").classList.contains("hide")) cerrarPicker(); });
 
 function resetForm(){
-  F = { id:null, modo:F.modo, gildas:[] };
+  F = { id:null, modo:F.modo, gildas:[], ayu:[] };
   $("fFecha").value=today(); $("fIni").value=""; $("fFin").value=""; $("fPausa").value=""; $("fH").value=""; $("fM").value=""; $("fNota").value="";
   $("fErr").textContent=""; $("formTitle").textContent="Añadir jornada"; $("fSave").textContent="Guardar jornada";
-  $("fCancel").classList.add("hide"); $("fDel").classList.add("hide"); $("fDel").textContent="Eliminar"; delArmed=false;
+  $("fCancel").classList.add("hide"); $("fDel").classList.add("hide"); $("fDel").textContent="Eliminar"; delArmed=false; renderARows(); renderPend();
   renderGRows(); updateCalc();
 }
 
@@ -1093,7 +1155,7 @@ function editJornada(id){
   const j=S.jornadas.find(x=>x.id===id); if(!j) return;
   cerrarDia();
   showView("registrar");
-  F = { id:j.id, modo:j.inicio?"horas":"dur", gildas:(j.gildas||[]).map(g=>({tipo:g.tipo, cubo:g.cubo||"", cuboN:g.cuboN||"", cubos:g.cubos??0})) };
+  F = { id:j.id, modo:j.inicio?"horas":"dur", gildas:(j.gildas||[]).map(g=>({tipo:g.tipo, cubo:g.cubo||"", cuboN:g.cuboN||"", cubos:g.cubos??0})), ayu:(j.ayudantes||[]).map(a=>({...a})) }; renderARows(); renderPend();
   $("fFecha").value=j.fecha;
   $("fIni").value=j.inicio||""; $("fFin").value=j.fin||""; $("fPausa").value=j.pausa||"";
   $("fH").value=Math.floor(j.minutos/60); $("fM").value=j.minutos%60;
@@ -1115,9 +1177,10 @@ $("fSave").onclick = async ()=>{
   const j = { id:F.id||uid(), fecha, minutos:m, gildas, nota:$("fNota").value.trim(),
               inicio: F.modo==="horas"?$("fIni").value:"", fin: F.modo==="horas"?$("fFin").value:"",
               pausa: F.modo==="horas"?(Number($("fPausa").value)||0):0,
-              actualizado:new Date().toISOString() };
+              ayudantes:F.ayu.map(a=>({...a})), actualizado:new Date().toISOString() };
   $("fSave").disabled=true;
-  try{ await store.saveJornada(j); toast(F.id?"Cambios guardados":`Guardado: ${fmt(m)}`); resetForm(); }
+  const dp=F.dePend;
+  try{ await store.saveJornada(j); toast(F.id?"Cambios guardados":`Guardado: ${fmt(m)}`); resetForm(); if(dp){ S.pendientes=[]; saveLocal(); renderPend(); } }
   catch(e){ failMsg(e); }
   $("fSave").disabled=false;
 };
@@ -1136,7 +1199,7 @@ function chips(j){
 function entryHTML(j){
   return `<div class="entry" data-id="${j.id}">
     <div class="top"><span class="dur">${fmt(j.minutos)}</span><span class="rng">${j.inicio?`${j.inicio} – ${j.fin}${j.pausa?` · ${j.pausa}min descanso`:""}`:"duración manual"}</span></div>
-    ${chips(j)}${j.nota?`<div class="note">${esc(j.nota)}</div>`:""}</div>`;
+    ${chips(j)}${ayuChips(j)}${j.nota?`<div class="note">${esc(j.nota)}</div>`:""}</div>`;
 }
 document.addEventListener("click", e=>{
   const el=e.target.closest("[data-id]"); if(el) editJornada(el.dataset.id);
@@ -1203,6 +1266,7 @@ function renderSemana(){
   }
   $("wDays").innerHTML=h;
   $("wTipos").innerHTML=tiposBars(list);
+  const wa=ayuHTML(list,"semana"); $("wAyuCard").classList.toggle("hide",!wa); $("wAyu").innerHTML=wa;
 }
 
 /* ---------- MES ---------- */
@@ -1230,6 +1294,7 @@ function renderMes(){
   $("mWeeks").innerHTML=semanasHTML(datosMes(mCur.y,mCur.m));
   $("mResumen").textContent = `📋 Resumen de ${MESES[mCur.m]}`;
   $("mTipos").innerHTML=tiposBars(list);
+  const ma=ayuHTML(list,"mes"); $("mAyuCard").classList.toggle("hide",!ma); $("mAyu").innerHTML=ma;
 }
 $("mResumen").onclick = ()=> abrirResumenMes(mCur.y, mCur.m);
 $("mCal").addEventListener("click", e=>{ const c=e.target.closest("[data-day]"); if(c) abrirDia(c.dataset.day); });
@@ -1242,7 +1307,7 @@ function gildasDiaHTML(l){
     return `<div class="dg"><span class="im${pic?"":" gen"}">${pic||gildaSVG("_")}</span><div class="tx"><div class="nm">${esc(g.tipo)}</div><div class="cb">${cn?`${icono(c)}${esc(cn)}`:"Sin cubo"}</div></div><div class="n">× ${fmtCubos(g.n)}</div></div>`; }).join("")}</div>`;
 }
 function tandaHTML(j){
-  return `<div class="entry tanda" data-id="${j.id}"><div class="top"><span class="dur">${fmt(j.minutos)}</span><span class="rng">${j.inicio?`${j.inicio} – ${j.fin}${j.pausa?` · ${j.pausa}min descanso`:""}`:"duración manual"}</span></div>${j.nota?`<div class="note">${esc(j.nota)}</div>`:""}<div class="ed">✎ Editar</div></div>`;
+  return `<div class="entry tanda" data-id="${j.id}"><div class="top"><span class="dur">${fmt(j.minutos)}</span><span class="rng">${j.inicio?`${j.inicio} – ${j.fin}${j.pausa?` · ${j.pausa}min descanso`:""}`:"duración manual"}</span></div>${ayuChips(j)}${j.nota?`<div class="note">${esc(j.nota)}</div>`:""}<div class="ed">✎ Editar</div></div>`;
 }
 function abrirDia(d){
   const l=byDay(d), m=sumMin(l), cb=sumCubos(l), dt=parse(d), wd=dt.getDay();
@@ -1255,6 +1320,7 @@ function abrirDia(d){
       <div class="big">${fmt(m)}</div>
       <div class="sm">${cb?`${fmtCubos(cb)} cubo${cb==1?"":"s"}`:"Sin gildas apuntadas"}${l.length>1?` · ${l.length} tandas`:""}</div>
       ${gildasDiaHTML(l)}
+      ${ayuHTML(l,"dia")?`<h3>Ayudantes</h3>${ayuHTML(l,"dia")}`:""}
       <h3>${l.length>1?"Tandas":"Jornada"}</h3>
       ${l.map(tandaHTML).join("")}
     ` : `<div class="big" style="color:#c4bca8;font-size:30px">${wd===6?"💶 Día de cobro":"Nada que hacer"}</div><div class="sm">No hay nada apuntado este día.</div>`}
@@ -1291,6 +1357,7 @@ function quitarGildaNombres(){
   S.tiposArch=[...new Set((S.tiposArch||[]).map(ch))].filter(t=>!S.tipos.includes(t));
   const d={}; for(const k in S.dibujos){ const v=ch(k); if(!(v in d) || v===k) d[v]=S.dibujos[k]; } S.dibujos=d;
   S.jornadas.forEach(j=>(j.gildas||[]).forEach(g=>{ g.tipo=ch(g.tipo); }));
+  (S.pendientes||[]).forEach(g=>{ g.tipo=ch(g.tipo); });
   if(cambio) saveLocal();
 }
 function usoTipo(t){ let j=0,c=0; S.jornadas.forEach(x=>{ const gs=(x.gildas||[]).filter(g=>g.tipo===t); if(gs.length){ j++; gs.forEach(g=>c+=Number(g.cubos)||0); } }); return {j,c}; }
@@ -1377,7 +1444,7 @@ function editarTipo(i, arch){
         const afect=S.jornadas.filter(j=>(j.gildas||[]).some(g=>g.tipo===t));
         for(const j of afect) await store.saveJornada({...j, gildas:j.gildas.map(g=>g.tipo===t?{...g, tipo:v}:g)});
       }
-      F.gildas.forEach(g=>{ if(g.tipo===t) g.tipo=v; }); renderGRows();
+      F.gildas.forEach(g=>{ if(g.tipo===t) g.tipo=v; }); (S.pendientes||[]).forEach(g=>{ if(g.tipo===t) g.tipo=v; }); saveLocal(); renderGRows(); renderPend();
       cerrarDia(); toast("Tipo actualizado");
     }catch(e){ failMsg(e); $("teOk").disabled=false; }
   };
@@ -1625,7 +1692,8 @@ async function dibujar(ws, we, min){
   try{ await document.fonts.ready; await Promise.all([document.fonts.load('700 60px Fraunces'),document.fonts.load('600 40px "DM Sans"'),document.fonts.load('400 40px "DM Sans"')]); }catch(e){}
   const lista=S.jornadas.filter(j=>j.fecha>=ws&&j.fecha<=we), cbT=sumCubos(lista);
   const pago=S.pagos[ws], cobrado=pago&&pago.pagado ? Number(pago.importe)||0 : null;
-  const W=1080, rowH=124, top=300, cobH=cobrado!=null?150:0, H=top+7*rowH+330+cobH;
+  const AY=ayuResumen(lista), ayH=AY.length?130+AY.length*64:0;
+  const W=1080, rowH=124, top=300, cobH=cobrado!=null?150:0, H=top+7*rowH+330+cobH+ayH;
   const c=document.createElement("canvas"); c.width=W; c.height=H;
   const x=c.getContext("2d");
   x.fillStyle="#f6f1e7"; x.fillRect(0,0,W,H);
@@ -1661,6 +1729,15 @@ async function dibujar(ws, we, min){
     x.fillStyle="#fff4e0"; rr(x,50,cy,W-100,cobH-24,28); x.fill(); x.strokeStyle="#ecd9a8"; x.lineWidth=2; x.stroke();
     x.textAlign="left"; x.fillStyle="#9a7a2c"; x.font='600 34px "DM Sans", sans-serif'; x.fillText("💶 COBRADO",100,cy+76);
     x.textAlign="right"; x.fillStyle="#a8761a"; x.font='700 62px Fraunces, serif'; x.fillText(fmtEurC(cobrado),W-100,cy+84);
+  }
+  // ayudantes
+  if(AY.length){
+    const a0=ty+214+(cobrado!=null?cobH:0);
+    x.fillStyle="#fffdf8"; rr(x,50,a0,W-100,ayH-24,28); x.fill(); x.strokeStyle="#e6dfcf"; x.lineWidth=2; x.stroke();
+    x.textAlign="left"; x.fillStyle="#7a7564"; x.font='600 28px "DM Sans", sans-serif'; x.fillText("AYUDANTES",100,a0+62);
+    AY.forEach((r,k)=>{ const yy=a0+62+(k+1)*64;
+      x.textAlign="left"; x.fillStyle="#2a2a22"; x.font='500 36px "DM Sans", sans-serif'; x.fillText(r.nombre,100,yy);
+      x.textAlign="right"; x.fillStyle="#56692b"; x.font='700 42px Fraunces, serif'; x.fillText(fmt(r.min),W-100,yy); });
   }
   return new Promise(res=>c.toBlob(res,"image/png"));
 }
@@ -1728,6 +1805,7 @@ function abrirResumenMes(y,m,auto){
     <div class="rstats"><div><b>${D.dias}</b><span>días</span></div><div><b>${fmtCubos(D.cubos)}</b><span>cubos</span></div><div class="eur"><b>${fmtEurC(D.cobrado)}</b><span>cobrado</span></div></div>
     <h3>Por semanas</h3>
     ${semanasHTML(D)}
+    ${ayuHTML(D.list,"mes")?`<h3>Ayudantes</h3>${ayuHTML(D.list,"mes")}`:""}
     ${D.tipos.length?`<h3>Cubos por tipo</h3>${tiposBars(D.list)}`:""}
     <div class="actions">
       <button class="btn light" id="rImg">📸 Imagen</button>
@@ -1811,7 +1889,7 @@ function renderAjustes(){
 $("mesesList").addEventListener("click", e=>{ const r=e.target.closest("[data-mes]"); if(!r) return; const [y,m]=r.dataset.mes.split("-").map(Number); abrirResumenMes(y,m-1); });
 
 async function hacerCopia(){
-  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas};
+  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas, pendientes:S.pendientes, ayudantes:S.ayudantes};
   const txt=JSON.stringify(data,null,1), name=`gildas-copia-${today()}.json`;
   const d=await getDownloads();
   if(d){
@@ -1872,12 +1950,324 @@ $("ovSave").onclick = async ()=>{
   }
 };
 
+/* ---------- POR HACER (cubos encargados antes de empezar) ---------- */
+function pendRowHTML(g,i){
+  const c=cuboDe(g.cubo), pic=tipoPic(g.tipo);
+  return `<div class="gitem${pic?"":" noimg"}" data-k="${i}">${pic?`<div class="im">${pic}</div>`:""}
+    <div><div class="nm">${esc(g.tipo)}</div><div class="cb">${cuboNombre(g)?`${icono(c)}${esc(cuboNombre(g))}`:"Sin cubo"}</div></div>
+    <div class="n">× ${fmtCubos(Number(g.cubos)||0)}</div>
+    <button class="x" data-i="${i}" aria-label="Quitar">×</button></div>`;
+}
+function renderPend(){
+  const el=$("pendCard"); if(!el) return;
+  const L=S.pendientes||[], tot=L.reduce((a,g)=>a+(Number(g.cubos)||0),0);
+  const pill = L.length ? `<span class="pill">${fmtCubos(tot)} cubo${tot==1?"":"s"}</span>` : "";
+  if(F.dePend && L.length){
+    el.innerHTML = `<div class="thead"><h2>Por hacer</h2>${pill}</div>
+      <div class="pendok" style="margin-top:12px">✓ Ya están en la jornada de abajo. Cambia ahí lo que haga falta y guárdala; entonces se vacía esta lista.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="thead"><h2>Por hacer</h2>${pill}</div>
+    <p class="sub" style="margin:4px 0 12px">${L.length
+      ? "Si te piden uno más, añádelo. Si uno ya no hace falta, quítalo con ×. Al acabar, toca «Terminado»."
+      : "¿Ya sabes qué cubos te tocan? Apúntalos antes de empezar y al acabar solo tienes que tocar «Terminado»."}</p>
+    ${L.map(pendRowHTML).join("")}
+    <div class="actions" style="margin-top:${L.length?6:0}px">
+      <button class="btn light" id="pdAdd" type="button">+ Añadir cubo</button>
+      ${L.length?`<button class="btn" id="pdFin" type="button" style="flex:1">✓ Terminado</button>`:""}
+    </div>`;
+}
+function pasarPendientes(){
+  const L=S.pendientes||[]; if(!L.length || F.dePend) return 0;
+  L.forEach(p=>{
+    const ex=F.gildas.find(x=>x.tipo===p.tipo&&cuboId(x.cubo||"")===cuboId(p.cubo||""));
+    if(ex) ex.cubos=(Number(ex.cubos)||0)+(Number(p.cubos)||0); else F.gildas.push({...p});
+  });
+  F.dePend=true; renderGRows(); renderPend();
+  return L.length;
+}
+function terminarPend(){
+  if(S.activo) return terminarConRevision(new Date()); // con cronómetro: para el reloj y lo pasa todo
+  if(F.id) resetForm(); // si estabas editando otra jornada, empieza una nueva
+  pasarPendientes();
+  $("formCard").scrollIntoView({behavior:"smooth"});
+  toast(formMinutes()>0 ? "Revisa y guarda la jornada" : "Pon las horas y guarda la jornada");
+}
+$("pendCard").addEventListener("click", e=>{
+  const x=e.target.closest(".x");
+  if(x){ const L=S.pendientes||[], g=L[+x.dataset.i]; L.splice(+x.dataset.i,1); saveLocal(); renderPend(); if(g) toast(`Quitado: ${fmtCubos(g.cubos)} × ${g.tipo}`); return; }
+  if(e.target.closest("#pdAdd")) return abrirPicker(null,"pend");
+  if(e.target.closest("#pdFin")) return terminarPend();
+  const it=e.target.closest("[data-k]"); if(it) abrirPicker(+it.dataset.k,"pend");
+});
+
+/* ---------- AYUDANTES ---------- */
+const ayuChips = j => (j.ayudantes||[]).length ? `<div class="chips">${j.ayudantes.map(a=>`<span class="chip ay">👤 ${esc(a.nombre)} · <b>${fmt(a.minutos)}</b></span>`).join("")}</div>` : "";
+function ayuResumen(list){
+  const m={};
+  list.forEach(j=>(j.ayudantes||[]).forEach(a=>{
+    const r=(m[a.nombre]??={nombre:a.nombre, min:0, dias:new Set(), porDia:{}}), n=Number(a.minutos)||0;
+    r.min+=n; r.dias.add(j.fecha); r.porDia[j.fecha]=(r.porDia[j.fecha]||0)+n;
+  }));
+  return Object.values(m).sort((a,b)=>b.min-a.min);
+}
+function ayuHTML(list, modo){
+  const R=ayuResumen(list); if(!R.length) return "";
+  const tot=R.reduce((a,r)=>a+r.min,0);
+  return `<div class="ayl">${R.map(r=>{
+    let det="";
+    if(modo==="semana") det=Object.keys(r.porDia).sort().map(d=>`${DIAS[parse(d).getDay()].slice(0,3)} ${fmtShort(r.porDia[d])}`).join(" · ");
+    else if(modo==="mes") det=`${r.dias.size} día${r.dias.size==1?"":"s"}`;
+    return `<div class="ayr"><div class="ayt"><span class="nm">👤 ${esc(r.nombre)}</span><span class="h">${fmt(r.min)}</span></div>${det?`<div class="r">${det}</div>`:""}</div>`;
+  }).join("")}${R.length>1&&modo!=="dia"?`<div class="ayr tot"><div class="ayt"><span class="nm">Entre todos</span><span class="h">${fmt(tot)}</span></div></div>`:""}</div>`;
+}
+function renderARows(){
+  $("aList").innerHTML = (F.ayu||[]).map((a,i)=>`<div class="ayu" data-ai="${i}">
+    <div><div class="nm">👤 ${esc(a.nombre)}</div><div class="r">${a.inicio?`${a.inicio} – ${a.fin}${a.pausa?` · ${a.pausa}min descanso`:""}`:"duración manual"}</div></div>
+    <div class="h">${fmt(a.minutos)}</div>
+    <button class="x" data-ax="${i}" aria-label="Quitar">×</button></div>`).join("");
+}
+function abrirAyudante(i){
+  const a = i!=null ? F.ayu[i] : null;
+  let modo = a ? (a.inicio?"horas":"dur") : F.modo;
+  const nombre = a ? a.nombre : "";
+  const ini = a ? a.inicio : $("fIni").value, fin = a ? a.fin : $("fFin").value;
+  const dm = a ? (a.inicio?null:a.minutos) : null;
+  const hV = dm!=null ? Math.floor(dm/60) : (a?"":$("fH").value), mV = dm!=null ? dm%60 : (a?"":$("fM").value);
+  const usados=new Set(F.ayu.filter((_,k)=>k!==i).map(x=>x.nombre));
+  const nombres=(S.ayudantes||[]).filter(n=>!usados.has(n));
+  abrirHoja(`
+    <div class="hd"><div><div class="dt">Ayudante</div><h2 style="margin:2px 0 0">${a?"Cambiar horas":"¿Quién te ha ayudado?"}</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
+    ${nombres.length?`<div class="names" id="aNames">${nombres.map(n=>`<button type="button" data-n="${esc(n)}" class="${n===nombre?"on":""}">${esc(n)}</button>`).join("")}</div>`:`<div style="height:12px"></div>`}
+    <label for="aNom">Nombre</label><input id="aNom" value="${esc(nombre)}" placeholder="Ej.: Pablo" autocomplete="off">
+    <label style="margin-top:14px">Cómo lo apuntas</label>
+    <div class="seg" id="aSeg"><button data-m="horas">Inicio / fin</button><button data-m="dur">Duración</button></div>
+    <div id="aHoras">
+      <div class="row">
+        <div><label for="aIni">Empezó a las</label><input type="time" id="aIni" value="${esc(ini||"")}"></div>
+        <div><label for="aFin">Terminó a las</label><input type="time" id="aFin" value="${esc(fin||"")}"></div>
+      </div>
+      <div style="margin-top:10px;max-width:50%"><label for="aPausa">Descansos (min)</label><input type="number" id="aPausa" min="0" inputmode="numeric" placeholder="0" value="${a&&a.pausa?a.pausa:""}"></div>
+    </div>
+    <div id="aDur"><div class="row">
+      <div><label for="aH">Horas</label><input type="number" id="aH" min="0" max="24" inputmode="numeric" placeholder="4" value="${esc(hV)}"></div>
+      <div><label for="aM">Minutos</label><input type="number" id="aM" min="0" max="59" inputmode="numeric" placeholder="0" value="${esc(mV)}"></div>
+    </div></div>
+    <div class="calc" id="aCalc"></div>
+    <p class="sub" style="margin:8px 0 0">Sus horas van aparte: no se suman a las tuyas.</p>
+    <div class="actions"><button class="btn" id="aOk">${a?"Guardar":"Añadir"}</button><button class="btn ghost" id="aX">Cancelar</button></div>`);
+  const mins=()=>{
+    if(modo==="horas"){ const x=toMin($("aIni").value), y=toMin($("aFin").value); if(x==null||y==null) return null; let d=y-x; if(d<0) d+=1440; return d-(Number($("aPausa").value)||0); }
+    if(!$("aH").value && !$("aM").value) return null;
+    return (Number($("aH").value)||0)*60+(Number($("aM").value)||0);
+  };
+  const calc=()=>{ const m=mins(); $("aCalc").textContent = m!=null&&m>0 ? `= ${fmt(m)}` : (m!=null?"Los descansos superan el tiempo":""); };
+  const setM=m=>{ modo=m; $("aSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); $("aHoras").classList.toggle("hide",m!=="horas"); $("aDur").classList.toggle("hide",m!=="dur"); calc(); };
+  setM(modo);
+  $("aSeg").onclick=e=>{ const b=e.target.closest("button"); if(b) setM(b.dataset.m); };
+  ["aIni","aFin","aPausa","aH","aM"].forEach(id=>$(id).addEventListener("input",calc));
+  const marcar=()=>{ const v=norm($("aNom").value).toLowerCase(); if($("aNames")) $("aNames").querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.n.toLowerCase()===v)); };
+  if($("aNames")) $("aNames").onclick=e=>{ const b=e.target.closest("[data-n]"); if(!b) return; $("aNom").value=b.dataset.n; marcar(); };
+  $("aNom").addEventListener("input",marcar);
+  $("dClose").onclick=$("aX").onclick=cerrarDia;
+  $("aOk").onclick=()=>{
+    let n=norm($("aNom").value); if(!n) return toast("Pon el nombre");
+    const m=mins();
+    if(m==null||m<=0) return toast(modo==="horas"?"Pon la hora de inicio y la de fin":"Pon las horas y minutos");
+    if(m>16*60) return toast("Más de 16 horas… revisa las horas");
+    if(F.ayu.some((x,k)=>k!==i&&x.nombre.toLowerCase()===n.toLowerCase())) return toast("Esa persona ya está apuntada en esta jornada");
+    const ex=(S.ayudantes||[]).find(x=>x.toLowerCase()===n.toLowerCase());
+    if(ex) n=ex; else { S.ayudantes=[...(S.ayudantes||[]), n]; saveLocal(); }
+    const item={nombre:n, minutos:m, inicio:modo==="horas"?$("aIni").value:"", fin:modo==="horas"?$("aFin").value:"", pausa:modo==="horas"?(Number($("aPausa").value)||0):0};
+    if(i!=null) F.ayu[i]=item; else F.ayu.push(item);
+    cerrarDia(); renderARows(); toast(`${n}: ${fmt(m)}`);
+  };
+}
+$("aAdd").onclick=()=>abrirAyudante(null);
+$("aList").addEventListener("click", e=>{
+  const x=e.target.closest("[data-ax]"); if(x){ F.ayu.splice(+x.dataset.ax,1); renderARows(); return; }
+  const r=e.target.closest("[data-ai]"); if(r) abrirAyudante(+r.dataset.ai);
+});
+/* lista de ayudantes en Ajustes */
+let ayArm=null;
+function totalAyu(n){ let m=0; const d=new Set(); S.jornadas.forEach(j=>(j.ayudantes||[]).forEach(a=>{ if(a.nombre===n){ m+=Number(a.minutos)||0; d.add(j.fecha); } })); return {m,d:d.size}; }
+function renderAyudantes(){
+  const L=S.ayudantes||[];
+  $("ayList").innerHTML = L.length ? L.map((n,i)=>{ const t=totalAyu(n);
+    return `<div class="ayu" style="cursor:default"><div><div class="nm">👤 ${esc(n)}</div><div class="r">${t.d?`${t.d} día${t.d==1?"":"s"} · ${fmt(t.m)} en total`:"Sin horas apuntadas"}</div></div><span></span><button class="x" data-ayd="${i}" aria-label="Quitar ${esc(n)}"${ayArm===i?' style="background:var(--pepper-soft);color:var(--pepper)"':""}>${ayArm===i?"✓":"×"}</button></div>`; }).join("")
+    : `<div class="empty">Aún no hay nadie.</div>`;
+}
+$("ayList").addEventListener("click", e=>{
+  const b=e.target.closest("[data-ayd]"); if(!b) return;
+  const i=+b.dataset.ayd, n=(S.ayudantes||[])[i];
+  if(ayArm!==i){ ayArm=i; renderAyudantes(); return toast(`Toca ✓ para quitar a ${n} (sus horas no se borran)`); }
+  S.ayudantes=S.ayudantes.filter((_,k)=>k!==i); ayArm=null; saveLocal(); renderAyudantes(); toast(`${n} quitado de la lista`);
+});
+$("ayAdd").onclick=()=>{
+  const n=norm($("ayNew").value); if(!n) return toast("Escribe el nombre");
+  if((S.ayudantes||[]).some(x=>x.toLowerCase()===n.toLowerCase())) return toast("Ya está en la lista");
+  S.ayudantes=[...(S.ayudantes||[]), n]; $("ayNew").value=""; saveLocal(); renderAyudantes(); toast("Añadido");
+};
+$("ayNew").addEventListener("keydown", e=>{ if(e.key==="Enter") $("ayAdd").click(); });
+
+/* ---------- contadores de ayudantes ---------- */
+const reloj = ms => { const s=Math.floor(ms/1000); return `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`; };
+function ayuTimerHTML(a){
+  const L=a.ayu||[];
+  const filas=L.map((h,i)=>{
+    const fuera=!!h.fin, pz=!fuera&&!!h.pausadoDesde;
+    const sal = h.salida ? `se va a las ${hhmm(new Date(h.salida))}` : `<u>¿hasta qué hora?</u>`;
+    const r = fuera ? `se fue a las ${hhmm(new Date(h.fin))} · <u>cambiar</u>` : pz ? `en pausa desde las ${hhmm(new Date(h.pausadoDesde))} · ${sal}` : `desde las ${hhmm(new Date(h.inicio))} · ${sal}`;
+    const btns = fuera ? `<button data-hv="${i}">↩ Vuelve</button>`
+      : `<button data-hp="${i}" aria-label="${pz?"Seguir":"Pausar"} a ${esc(h.nombre)}">${pz?"▶":"⏸"}</button><button class="se" data-hs="${i}">Se va</button>`;
+    return `<div class="hrow${fuera?" off":""}${pz?" pz":""}"><button class="hinfo" data-hh="${i}" type="button"><div class="nm">👤 ${esc(h.nombre)}</div><div class="r">${r}</div></button>
+      <div class="hc" id="hC${i}">${reloj(trabajadoMs(h, fuera?new Date(h.fin):new Date()))}</div><div class="hb">${btns}</div></div>`;
+  }).join("");
+  return `<div class="hlist">${L.length?`<h4>Contigo</h4>${filas}`:""}
+    <button class="link" id="tLlega">+ Ha llegado alguien</button></div>`;
+}
+function cambiarAyu(i, fn, msg){
+  const a=S.activo; if(!a) return;
+  const l=(a.ayu||[]).map(h=>({...h, pausas:[...(h.pausas||[])]})); if(!l[i]) return;
+  fn(l[i], new Date().toISOString());
+  store.setActivo({...a, ayu:l}).then(()=>msg&&toast(msg)).catch(failMsg);
+}
+$("timerCard").addEventListener("click", e=>{
+  const t=e.target;
+  if(t.closest("#tLlega")) return abrirEmpezar(true);
+  const hh=t.closest("[data-hh]"); if(hh) return abrirSalida(+hh.dataset.hh);
+  const p=t.closest("[data-hp]");
+  if(p) return cambiarAyu(+p.dataset.hp, (h,now)=>{ if(h.pausadoDesde){ h.pausas.push({ini:h.pausadoDesde, fin:now}); h.pausadoDesde=null; } else h.pausadoDesde=now; });
+  const s=t.closest("[data-hs]");
+  if(s){ const n=S.activo.ayu[+s.dataset.hs].nombre; return cambiarAyu(+s.dataset.hs, (h,now)=>{ if(h.pausadoDesde){ h.pausas.push({ini:h.pausadoDesde, fin:now}); h.pausadoDesde=null; } h.fin=now; }, `${n} se ha ido · tu contador sigue`); }
+  const v=t.closest("[data-hv]");
+  if(v){ const n=S.activo.ayu[+v.dataset.hv].nombre; return cambiarAyu(+v.dataset.hv, (h,now)=>{ h.pausas.push({ini:h.fin, fin:now}); h.fin=null; }, `${n} vuelve a contar`); }
+});
+function ayuDeActivo(a, end){ // contadores → horas de cada ayudante en la jornada
+  return (a.ayu||[]).map(h=>{
+    const hi=new Date(h.inicio); let hf=h.fin?new Date(h.fin):(h.salida&&new Date(h.salida)<end?new Date(h.salida):end); if(hf>end) hf=end;
+    if(hf<=hi) return null;
+    const hh={...h, pausadoDesde: h.pausadoDesde && new Date(h.pausadoDesde)<hf ? h.pausadoDesde : null};
+    const min=Math.round(trabajadoMs(hh,hf)/60000); if(min<=0) return null;
+    return {nombre:h.nombre, minutos:min, inicio:hhmm(hi), fin:hhmm(hf), pausa:Math.round(pausaMs(hh,hf)/60000)};
+  }).filter(Boolean);
+}
+function abrirEmpezar(llega){
+  const a=S.activo; if(llega&&!a) return;
+  const trabajando=new Set(llega?(a.ayu||[]).filter(h=>!h.fin).map(h=>h.nombre):[]);
+  const sel=new Set();
+  const pintar=()=>{
+    const ops=(S.ayudantes||[]).filter(n=>!trabajando.has(n)), lst=[...sel];
+    const go = llega ? (lst.length?`▶ Empieza a contar${lst.length>1?" (los "+lst.length+")":""}`:"Elige quién ha llegado")
+                     : (lst.length?`▶ Empezar con ${lst.length>2?lst.length+" personas":lst.join(" y ")}`:"▶ Empezar solo");
+    abrirHoja(`
+      <div class="hd"><div><div class="dt">${llega?"Cronómetro en marcha":"Antes de empezar"}</div><h2 style="margin:2px 0 0">${llega?"¿Quién ha llegado?":"¿Hay alguien contigo?"}</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
+      <p class="sub" style="margin:8px 0 0">${llega?"Su contador empieza ahora; el tuyo sigue igual.":"Toca a quien esté contigo. Cada uno tendrá su contador: cuando alguien se vaya, paras el suyo y el tuyo sigue."}</p>
+      ${ops.length?`<div class="names" id="eNames">${ops.map(n=>`<button type="button" data-n="${esc(n)}" class="${sel.has(n)?"on":""}">${sel.has(n)?"✓ ":""}${esc(n)}</button>`).join("")}</div>`:`<div style="height:12px"></div>`}
+      <div class="tipo"><input id="eNom" placeholder="${ops.length?"Otra persona":"Nombre, p. ej. Pablo"}" autocomplete="off" aria-label="Nombre"><button class="btn light" id="eAdd" type="button">Añadir</button></div>
+      <div class="pfoot"><button class="btn" id="eGo" style="width:100%;padding:16px;font-size:17px"${llega&&!lst.length?" disabled":""}>${esc(go)}</button></div>`);
+    $("dClose").onclick=cerrarDia;
+    if($("eNames")) $("eNames").onclick=e=>{ const b=e.target.closest("[data-n]"); if(!b) return; const n=b.dataset.n; sel.has(n)?sel.delete(n):sel.add(n); pintar(); };
+    $("eAdd").onclick=()=>{
+      let n=norm($("eNom").value); if(!n) return toast("Escribe el nombre");
+      const ex=(S.ayudantes||[]).find(x=>x.toLowerCase()===n.toLowerCase());
+      if(ex) n=ex; else { S.ayudantes=[...(S.ayudantes||[]), n]; saveLocal(); }
+      if(trabajando.has(n)) return toast(`${n} ya está contando`);
+      sel.add(n); pintar();
+    };
+    $("eNom").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("eAdd").click(); } });
+    $("eGo").onclick=()=>{
+      const now=new Date().toISOString(), nuevo=n=>({nombre:n, inicio:now, fin:null, pausas:[], pausadoDesde:null});
+      if(llega){
+        const l=(S.activo.ayu||[]).map(h=>({...h, pausas:[...(h.pausas||[])]}));
+        lst.forEach(n=>{ const h=l.find(x=>x.nombre===n); if(h&&h.fin){ h.pausas.push({ini:h.fin, fin:now}); h.fin=null; } else if(!h) l.push(nuevo(n)); });
+        cerrarDia(); store.setActivo({...S.activo, ayu:l}).then(()=>toast(`Contando: ${lst.join(", ")}`)).catch(failMsg);
+      } else {
+        cerrarDia(); store.setActivo({inicio:now, pausas:[], pausadoDesde:null, ayu:lst.map(nuevo)})
+          .then(()=>toast(lst.length?`¡A darle! ${lst.length+1} contadores en marcha`:"¡A darle! Cronómetro en marcha")).catch(failMsg);
+      }
+    };
+  };
+  pintar();
+}
+
+/* ---------- que no se escape ningún contador ---------- */
+function horaDesde(ini, v){ // "13:00" → fecha a partir del inicio de esa persona (por si pasa de medianoche)
+  const [hh,mm]=v.split(":").map(Number), d=new Date(ini); d.setHours(hh,mm,0,0);
+  if(d<=ini) d.setDate(d.getDate()+1);
+  return d;
+}
+function cerrarEn(h, iso){ // para el contador de h a esa hora
+  if(h.pausadoDesde){ if(new Date(h.pausadoDesde)<new Date(iso)) h.pausas.push({ini:h.pausadoDesde, fin:iso}); h.pausadoDesde=null; }
+  h.fin=iso; delete h.salida;
+}
+function aplicarSalidas(){
+  const a=S.activo; if(!a||!(a.ayu||[]).length) return false;
+  const now=Date.now(), idos=[];
+  const l=a.ayu.map(h=>{
+    if(h.fin||!h.salida||new Date(h.salida).getTime()>now) return h;
+    const n={...h, pausas:[...(h.pausas||[])]}; cerrarEn(n, h.salida); idos.push(`${h.nombre} (${hhmm(new Date(h.salida))})`); return n;
+  });
+  if(!idos.length) return false;
+  store.setActivo({...a, ayu:l}).then(()=>toast(`Contador parado a su hora: ${idos.join(", ")}`)).catch(()=>{});
+  return true;
+}
+function abrirSalida(i){
+  const a=S.activo, h=a&&(a.ayu||[])[i]; if(!h) return;
+  const fuera=!!h.fin, ini=new Date(h.inicio);
+  const val = fuera ? hhmm(new Date(h.fin)) : h.salida ? hhmm(new Date(h.salida)) : "";
+  abrirHoja(`
+    <div class="hd"><div><div class="dt">${esc(h.nombre)} · desde las ${hhmm(ini)}</div><h2 style="margin:2px 0 0">${fuera?"¿A qué hora se fue?":"¿Hasta qué hora se queda?"}</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
+    <p class="sub" style="margin:8px 0 0">${fuera
+      ? "Si paraste su contador tarde, pon la hora a la que se fue de verdad."
+      : "Pon a qué hora se va y su contador se parará solo a esa hora, aunque no abras la app. Si ya se fue y no lo paraste, pon la hora a la que se fue."}</p>
+    ${fuera?"":`<div class="quick" id="sQuick">${[1,2,3,4].map(n=>`<button type="button" data-q="${n}">En ${n} h</button>`).join("")}</div>`}
+    <div style="margin-top:12px"><label for="sHora">Hora</label><input type="time" id="sHora" value="${val}"></div>
+    <div class="actions"><button class="btn" id="sOk">Guardar</button><button class="btn ghost" id="sX">Cancelar</button></div>
+    ${h.salida&&!fuera?`<button class="link" id="sQuitar" style="display:block;margin:14px auto 0">Quitar la hora de salida</button>`:""}`);
+  $("dClose").onclick=$("sX").onclick=cerrarDia;
+  if($("sQuick")) $("sQuick").onclick=e=>{ const b=e.target.closest("[data-q]"); if(!b) return; $("sHora").value=hhmm(new Date(Date.now()+b.dataset.q*3600e3)); $("sQuick").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); };
+  if($("sQuitar")) $("sQuitar").onclick=()=>{ cerrarDia(); cambiarAyu(i, h=>{ delete h.salida; }, "Sin hora de salida"); };
+  $("sOk").onclick=()=>{
+    const v=$("sHora").value; if(!v) return toast("Pon la hora");
+    const d=horaDesde(ini, v), now=new Date(), iso=d.toISOString();
+    if(d>now && fuera) return toast("Esa hora aún no ha llegado");
+    cerrarDia();
+    if(fuera) cambiarAyu(i, h=>{ h.fin=iso; }, `${h.nombre}: se fue a las ${v}`);
+    else if(d<=now) cambiarAyu(i, h=>cerrarEn(h, iso), `${h.nombre} se fue a las ${v} · contador parado`);
+    else cambiarAyu(i, h=>{ h.salida=iso; }, `El contador de ${h.nombre} se parará solo a las ${v}`);
+  };
+}
+function terminarConRevision(end){
+  const a=S.activo; if(!a) return;
+  const vivos=(a.ayu||[]).map((h,i)=>({h,i})).filter(x=>!x.h.fin && new Date(x.h.inicio)<end);
+  if(!vivos.length) return terminarEn(end);
+  abrirHoja(`
+    <div class="hd"><div><div class="dt">Antes de terminar</div><h2 style="margin:2px 0 0">¿Hasta qué hora se ha quedado?</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
+    <p class="sub" style="margin:8px 0 10px">${vivos.length>1?"Sus contadores siguen":"Su contador sigue"} en marcha. Si alguien se fue antes y no lo paraste, cambia su hora aquí.</p>
+    ${vivos.map(({h,i})=>{ const s=h.salida&&new Date(h.salida)<end?new Date(h.salida):end;
+      return `<div class="rv"><div><div class="nm">👤 ${esc(h.nombre)}</div><div class="r">desde las ${hhmm(new Date(h.inicio))}</div></div><input type="time" data-rv="${i}" value="${hhmm(s)}" aria-label="Hora de salida de ${esc(h.nombre)}"></div>`; }).join("")}
+    <div class="actions"><button class="btn red" id="rvOk" style="flex:1">■ Terminar jornada</button><button class="btn ghost" id="rvX">Volver</button></div>`);
+  $("dClose").onclick=$("rvX").onclick=cerrarDia;
+  $("rvOk").onclick=()=>{
+    const l=a.ayu.map(h=>({...h, pausas:[...(h.pausas||[])]}));
+    for(const inp of $("daySheet").querySelectorAll("[data-rv]")){
+      const h=l[+inp.dataset.rv], v=inp.value; if(!v) return toast(`Pon la hora de ${h.nombre}`);
+      const d=horaDesde(new Date(h.inicio), v);
+      if(d>end) return toast(`La hora de ${h.nombre} es más tarde que tu fin`);
+      if(v!==hhmm(end)) cerrarEn(h, d.toISOString());
+    }
+    S.activo={...a, ayu:l}; cerrarDia(); terminarEn(end);
+  };
+}
+
+
 /* ---------- render ---------- */
 function renderAll(){
-  if(view==="registrar") renderHoy();
+  if(view==="registrar"){ renderHoy(); renderPend(); }
   if(view==="semana") renderSemana();
   if(view==="mes") renderMes();
-  if(view==="tipos"){ renderTipos(); renderAjustes(); renderCubos(); renderGal(); }
+  if(view==="tipos"){ renderTipos(); renderAjustes(); renderCubos(); renderGal(); renderAyudantes(); }
 }
 
 resetForm(); renderTimer(); renderAll(); setStatus();
