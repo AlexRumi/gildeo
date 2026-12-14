@@ -379,6 +379,115 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
 .rv:first-of-type{border-top:0}
 .rv .nm{font-weight:700;font-size:15px}
 .rv .r{font-size:12.5px;color:var(--muted)}
+/* ---- Plan ---- */
+nav{grid-template-columns:repeat(5,1fr)}
+nav button{padding:10px 2px;font-size:13.5px}
+.pmini{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px}
+.pmini .pm-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.pmini .pm-v{font-family:Fraunces,serif;font-size:22px;color:var(--olive);white-space:nowrap}
+.pmini .pm-v small{font-family:"DM Sans";font-size:13px;color:var(--muted)}
+.pmini .track{height:8px;background:#f0eadc;border-radius:99px;overflow:hidden;margin:8px 0 8px}
+.pmini .fill{height:100%;background:var(--olive);border-radius:99px}
+.pmini .pm-s{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.pmini .pm-s b{color:var(--ink)}
+.pmini .pm-go{color:var(--olive);font-weight:700;white-space:nowrap}
+.phero{background:var(--olive);border-color:var(--olive);color:#fff;padding:18px}
+.ph-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph-k{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#d5deb9;font-weight:600}
+.ph-n{font-family:Fraunces,serif;font-size:24px;line-height:1.15}
+.ph-d{font-size:13px;color:#e3e9cf;margin-top:2px}
+.ph-ed{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 12px;font:600 13px "DM Sans";cursor:pointer;white-space:nowrap}
+.ph-big{font-family:Fraunces,serif;font-size:46px;line-height:1;margin:16px 0 10px}
+.ph-big small{font-family:"DM Sans";font-size:16px;color:#e3e9cf;font-weight:500}
+.ph-track{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.ph-fill{height:100%;background:var(--gold);border-radius:99px}
+.ph-pct{display:flex;justify-content:space-between;font-size:13px;color:#e3e9cf;margin-top:6px;font-weight:600}
+.ph-st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.ph-st div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 8px}
+.ph-st b{display:block;font-family:Fraunces,serif;font-size:22px;font-weight:600;line-height:1.1}
+.ph-st span{font-size:11.5px;color:#e3e9cf}
+.ph-msg{margin-top:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.ph-note{margin-top:10px;font-size:11.5px;color:#d5deb9}
+.tb.pl{cursor:pointer}
+.tb.pl .track{display:flex}
+.tb.pl .fill2{height:100%;background:repeating-linear-gradient(45deg,#e3c77f 0 4px,#efdcab 4px 8px)}
+.tb.pl.ok .fill{background:var(--olive)}
+.tb.pl.ok .tbv{color:var(--olive)}
+.pq{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);margin-top:6px}
+.pq b{color:var(--pepper)}
+.pq .pp{color:#a4802a}
+.pq .okt{color:var(--olive);font-weight:700}
+.pq .chev{margin-left:auto;font-size:16px;color:#c4bca8}
+.pedit{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pedit .sub{flex:1}
+.pstep{display:flex;align-items:center;gap:4px;background:#f0eadc;border-radius:12px;padding:3px}
+.pstep button{width:38px;height:38px;border:0;border-radius:10px;background:#fff;color:var(--olive);font:700 20px "DM Sans";cursor:pointer}
+.pstep span{min-width:30px;text-align:center;font-family:Fraunces,serif;font-size:20px}
+.pedit .px{width:38px;height:38px;border:0;border-radius:10px;background:var(--pepper-soft);color:var(--pepper);font-size:18px;cursor:pointer}
+.padd{display:flex;flex-wrap:wrap;gap:6px}
+.padd button{border:1px dashed #c9bfa6;background:#fff;border-radius:99px;padding:8px 12px;font:600 13px "DM Sans";color:var(--olive);cursor:pointer}
+.pfuera{margin-top:10px;font-size:13px;color:var(--muted);background:#f6f1e7;border-radius:10px;padding:10px 12px}
+.pcal .c{min-height:46px}
+.pcal .c.out{background:transparent;cursor:default;color:#d2cab6}
+.pcal .c.sat:not(.w){background:#faf6ee;color:#c4bca8}
+.pcal .c.w{background:var(--olive);color:#fff}
+.pcal .c b{font-family:Fraunces,serif;font-size:17px}
+.pleg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.pleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pleg .lw{background:var(--olive)}
+.pleg .lt{outline:2px solid var(--pepper);outline-offset:-2px;background:#f4efe3}
+.plist{margin-top:10px}
+.pday{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer}
+.pdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.pdh .dn{font-weight:700}
+.pdh .dn em{font-style:normal;font-size:11px;background:var(--pepper-soft);color:var(--pepper);padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.pdh .dc{font-size:13px;color:var(--olive);font-weight:700;white-space:nowrap}
+.pdg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #f0eadc}
+.pdg:first-of-type{border-top:0}
+.pdg .im{width:34px;height:34px;border-radius:8px}
+.pdg .im.gen svg{filter:grayscale(1);opacity:.3}
+.pdg .nm{font-weight:600;font-size:14px;line-height:1.25}
+.pdg .nm small{color:var(--muted);font-weight:500}
+.pdg .cb,.pcb{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--muted);margin-top:2px}
+.pdg .cb span,.pcb span{display:inline-flex;align-items:center;gap:4px}
+.pdg .n{font-family:Fraunces,serif;font-size:18px;color:var(--olive);white-space:nowrap}
+.pdate{width:48px;height:48px;border-radius:10px;background:var(--olive-soft);color:var(--olive);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pdate b{font-family:Fraunces,serif;font-size:20px}
+.pdate span{font-size:11px;font-weight:600;margin-top:2px}
+.potro{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font:500 14px "DM Sans";color:var(--ink);cursor:pointer;text-align:left}
+.potro small{display:block;color:var(--muted);font-size:12px}
+.pempty{text-align:center;padding:26px 18px}
+.pempty .pe-ic{font-size:40px}
+.pempty .sub{margin:0 0 16px;line-height:1.45}
+.pchk{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;align-items:center}
+.pm-c{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:12px;color:var(--muted)}
+.ph-c{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px 4px 5px;font-size:12.5px}
+.ph-c .ic{background:#fff}
+.pcal .c.w2{background:var(--olive-soft);color:var(--olive)}
+.pcal .c b.o{font-size:22px;line-height:.6}
+.pdh .dc small{font-size:12px;color:var(--muted);font-weight:500}
+.cb span.no,.pcb span.no{text-decoration:line-through;opacity:.6}
+.pdg.no .nm,.pdg.no .n,.dg.no .nm{color:var(--muted)}
+.pdg.no .n{text-decoration:line-through}
+.dg.no .n small{font-family:"DM Sans";font-size:12px;color:var(--muted)}
+.pfuera ul{margin:6px 0 0;padding-left:18px}
+.pfuera li{margin:2px 0}
+.row>div{min-width:0}
+.row input[type=date]{min-width:0}
+.pday{padding:0;overflow:hidden}
+.pday .pdh{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0;cursor:pointer}
+.pdl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pdl .dc{font-size:13px}
+.pchev{color:#b3ab95;font-size:14px;width:14px;text-align:center}
+.pday.ab{border-color:#cfc6b0}
+.pday.ab .pdh{background:#faf7f0;border-bottom:1px solid var(--line)}
+.pdb{padding:2px 12px 8px}
+.pdver{display:block;margin:6px 0 0;color:var(--olive);font-weight:600;text-decoration:none}
+.pmas{width:100%;margin-top:10px}
+.pmenos{display:block;margin:10px auto 0}
+nav.sinplan{grid-template-columns:repeat(4,1fr)}
+nav.sinplan button[data-v=plan]{display:none}
+.pajp{background:#f6f1e7;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -390,6 +499,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
 
   <nav id="tabs">
     <button data-v="registrar" class="on">Registrar</button>
+    <button data-v="plan">Plan</button>
     <button data-v="semana">Semana</button>
     <button data-v="mes">Mes</button>
     <button data-v="tipos">Ajustes</button>
@@ -398,6 +508,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
   <!-- REGISTRAR -->
   <section id="v-registrar">
     <div id="backupBanner"></div>
+    <div id="planMini"></div>
     <div class="card timer" id="timerCard"></div>
     <div class="card" id="pendCard"></div>
 
@@ -449,6 +560,9 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
     </div>
   </section>
 
+  <!-- PLAN -->
+  <section id="v-plan" class="hide"><div id="planBody"></div></section>
+
   <!-- SEMANA -->
   <section id="v-semana" class="hide">
     <div class="periodnav">
@@ -497,6 +611,7 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
       <div id="bkConfirm"></div>
       <textarea class="copybox hide" id="bkBox" readonly></textarea>
     </div>
+    <div class="card" id="planAj"></div>
     <div class="card">
       <h2>Borrar jornadas</h2>
       <p class="sub" style="margin-top:-6px">Borra de golpe todas las jornadas entre dos fechas.</p>
@@ -585,7 +700,7 @@ const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábad
 const DIAS_C = ["D","L","M","X","J","V","S"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
-const S = { jornadas: [], tipos: DEFAULT_TIPOS.slice(), tiposArch: [], activo: null, pagos: {}, avisos: {}, dibujos: {}, imagenes: null, cubos: null, imgCubos: null, pendientes: [], ayudantes: [] };
+const S = { jornadas: [], tipos: DEFAULT_TIPOS.slice(), tiposArch: [], activo: null, pagos: {}, avisos: {}, dibujos: {}, imagenes: null, cubos: null, imgCubos: null, pendientes: [], ayudantes: [], planes: [] };
 let db = null, mode = "loading";
 
 const $ = id => document.getElementById(id);
@@ -613,7 +728,7 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
 
 /* ---------- almacenamiento: nube (db) o local ---------- */
 const LKEY = "gildas-v1";
-function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; S.pendientes=Array.isArray(d.pendientes)?d.pendientes:[]; S.ayudantes=Array.isArray(d.ayudantes)?d.ayudantes:[]; } }catch(e){} }
+function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; S.pendientes=Array.isArray(d.pendientes)?d.pendientes:[]; S.ayudantes=Array.isArray(d.ayudantes)?d.ayudantes:[]; S.planes=Array.isArray(d.planes)?d.planes:[]; S.planOculto=!!d.planOculto; } }catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify(S)); }catch(e){} }
 
 async function retry(fn){ try{ return await fn(); }catch(e){ if(e && e.code==="unavailable"){ await new Promise(r=>setTimeout(r,500+Math.random()*800)); return fn(); } throw e; } }
@@ -657,6 +772,8 @@ const store = {
       if(Array.isArray(data.tiposArch)) S.tiposArch=[...new Set([...(S.tiposArch||[]),...data.tiposArch])];
       if(Array.isArray(data.ayudantes)) S.ayudantes=[...new Set([...(S.ayudantes||[]),...data.ayudantes])];
       if(Array.isArray(data.pendientes)&&!(S.pendientes||[]).length) S.pendientes=data.pendientes;
+      if(Array.isArray(data.planes)){ const pm={}; (S.planes||[]).forEach(p=>pm[p.id]=p); data.planes.forEach(p=>{ if(p&&p.id&&Array.isArray(p.obj)) pm[p.id]=p; }); S.planes=Object.values(pm); }
+      if("planOculto" in data) S.planOculto=!!data.planOculto;
       syncBases(); quitarGildaNombres();
       saveLocal(); renderAll(); refreshSelects(); return;
     }
@@ -719,7 +836,7 @@ $("tabs").addEventListener("click", e=>{
 function showView(v){
   view=v;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  ["registrar","semana","mes","tipos"].forEach(x=>$("v-"+x).classList.toggle("hide", x!==v));
+  ["registrar","plan","semana","mes","tipos"].forEach(x=>$("v-"+x).classList.toggle("hide", x!==v));
   renderAll(); window.scrollTo({top:0});
 }
 
@@ -1180,7 +1297,7 @@ $("fSave").onclick = async ()=>{
               ayudantes:F.ayu.map(a=>({...a})), actualizado:new Date().toISOString() };
   $("fSave").disabled=true;
   const dp=F.dePend;
-  try{ await store.saveJornada(j); toast(F.id?"Cambios guardados":`Guardado: ${fmt(m)}`); resetForm(); if(dp){ S.pendientes=[]; saveLocal(); renderPend(); } }
+  try{ await store.saveJornada(j); toast((F.id?"Cambios guardados":`Guardado: ${fmt(m)}`)+planToast(j)); resetForm(); if(dp){ S.pendientes=[]; saveLocal(); renderPend(); } }
   catch(e){ failMsg(e); }
   $("fSave").disabled=false;
 };
@@ -1444,7 +1561,7 @@ function editarTipo(i, arch){
         const afect=S.jornadas.filter(j=>(j.gildas||[]).some(g=>g.tipo===t));
         for(const j of afect) await store.saveJornada({...j, gildas:j.gildas.map(g=>g.tipo===t?{...g, tipo:v}:g)});
       }
-      F.gildas.forEach(g=>{ if(g.tipo===t) g.tipo=v; }); (S.pendientes||[]).forEach(g=>{ if(g.tipo===t) g.tipo=v; }); saveLocal(); renderGRows(); renderPend();
+      F.gildas.forEach(g=>{ if(g.tipo===t) g.tipo=v; }); (S.pendientes||[]).forEach(g=>{ if(g.tipo===t) g.tipo=v; }); (S.planes||[]).forEach(p=>p.obj.forEach(o=>{ if(o.tipo===t) o.tipo=v; })); saveLocal(); renderGRows(); renderPend();
       cerrarDia(); toast("Tipo actualizado");
     }catch(e){ failMsg(e); $("teOk").disabled=false; }
   };
@@ -1889,7 +2006,7 @@ function renderAjustes(){
 $("mesesList").addEventListener("click", e=>{ const r=e.target.closest("[data-mes]"); if(!r) return; const [y,m]=r.dataset.mes.split("-").map(Number); abrirResumenMes(y,m-1); });
 
 async function hacerCopia(){
-  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas, pendientes:S.pendientes, ayudantes:S.ayudantes};
+  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), planes:S.planes||[], planOculto:!!S.planOculto, jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas, pendientes:S.pendientes, ayudantes:S.ayudantes};
   const txt=JSON.stringify(data,null,1), name=`gildas-copia-${today()}.json`;
   const d=await getDownloads();
   if(d){
@@ -2262,12 +2379,282 @@ function terminarConRevision(end){
 }
 
 
+/* ---------- PLAN (cubos que hay que hacer entre dos fechas) ---------- */
+let planVer=null, planEdit=false, planAbierto=null, planTodos=false;
+const PLAN_DIAS_VISTOS=4;
+const planes = () => (S.planes ??= []);
+const fechaC = s => { const d=parse(s); return `${DIAS[d.getDay()].slice(0,3).toLowerCase()} ${d.getDate()} ${MESES[d.getMonth()].slice(0,3)}`; };
+function diasTrabajo(a, b, sab){ let n=0; for(let d=a; d<=b; d=addDays(d,1)) if(sab||parse(d).getDay()!==6) n++; return n; }
+const planSab = p => p.sabados!==false; // por defecto cuenta los sábados
+function planActual(){
+  const L=planes(); if(!L.length) return null;
+  if(planVer){ const p=L.find(x=>x.id===planVer); if(p) return p; }
+  const t=today();
+  return L.find(p=>p.desde<=t&&t<=p.hasta)
+    || L.filter(p=>p.desde>t).sort((a,b)=>a.desde.localeCompare(b.desde))[0]
+    || L.slice().sort((a,b)=>b.hasta.localeCompare(a.hasta))[0];
+}
+function planDatos(p){
+  const hechos={}, porDia={}, fuera={}, cuenta=planCuenta(p);
+  S.jornadas.filter(j=>j.fecha>=p.desde&&j.fecha<=p.hasta).forEach(j=>(j.gildas||[]).forEach(g=>{
+    const n=Number(g.cubos)||0; if(!n) return;
+    const c=g.cubo?cuboId(g.cubo):"", ok=cuenta(g.tipo,c);
+    if(ok) hechos[g.tipo]=(hechos[g.tipo]||0)+n;
+    else { const f=(fuera[g.tipo+"|"+c]??={tipo:g.tipo, c, cuboN:g.cuboN, n:0}); f.n+=n; }
+    const d=(porDia[j.fecha]??={}), x=(d[g.tipo]??={n:0, ok:0, cubos:{}});
+    x.n+=n; if(ok) x.ok+=n; x.cubos[c]=(x.cubos[c]||0)+n; if(c&&g.cuboN) x["n_"+c]=g.cuboN;
+  }));
+  const t=today(), enCurso=t>=p.desde&&t<=p.hasta, pend={};
+  if(enCurso) (S.pendientes||[]).forEach(g=>{ if(cuenta(g.tipo, g.cubo?cuboId(g.cubo):"")) pend[g.tipo]=(pend[g.tipo]||0)+(Number(g.cubos)||0); });
+  const objetivo=p.obj.reduce((a,o)=>a+o.n,0);
+  const quedan=p.obj.reduce((a,o)=>a+Math.max(0,o.n-(hechos[o.tipo]||0)),0);
+  const extra=p.obj.reduce((a,o)=>a+Math.max(0,(hechos[o.tipo]||0)-o.n),0);
+  const dias = t>p.hasta ? 0 : diasTrabajo(t>p.desde?t:p.desde, p.hasta, planSab(p));
+  return {hechos, porDia, fuera, pend, objetivo, hecho:objetivo-quedan, quedan, extra, dias, enCurso, acabado:t>p.hasta, futuro:t<p.desde};
+}
+function planCuenta(p){ const en=new Set(p.obj.map(o=>o.tipo)); return (tipo,c)=>en.has(tipo) && (!p.cubo || c===p.cubo); }
+const planCuboTxt = p => p.cubo ? (cuboFull(cuboDe(p.cubo))||"un cubo concreto") : "";
+const cuboLower = id => (cuboFull(cuboDe(id))||"cubo").toLowerCase();
+const cubosTxt = n => `${fmtCubos(n)} cubo${n==1?"":"s"}`;
+function cubosDet(x, ok){ // "2 redondo mediano · 1 cuadrado pequeño" (ok(k) false → no cuenta para el plan)
+  const orden=cubosLista().map(c=>c.id), pos=k=>{ const i=orden.indexOf(k); return i<0?99:i; };
+  return Object.keys(x.cubos).sort((a,b)=>pos(a)-pos(b)).map(k=>{ const c=cuboDe(k);
+    return `<span${ok&&!ok(k)?' class="no"':""}>${k?icono(c):""}${fmtCubos(x.cubos[k])} ${esc(k?(cuboFull(c)||x["n_"+k]||"cubo").toLowerCase():"sin cubo")}</span>`; }).join("");
+}
+
+function renderPlanMini(){
+  const el=$("planMini"), p=planActual();
+  if(S.planOculto || !p || p.hasta<today()){ el.innerHTML=""; return; }
+  const D=planDatos(p), pct=D.objetivo?D.hecho/D.objetivo*100:0;
+  el.innerHTML=`<button class="card pmini" id="pmGo" type="button">
+    <div class="pm-t"><span>📋 Plan <b>${esc(p.nombre)}</b>${p.cubo?`<small class="pm-c">${icono(cuboDe(p.cubo))}${esc(planCuboTxt(p).toLowerCase())}</small>`:""}</span><span class="pm-v">${fmtCubos(D.hecho)}<small> / ${fmtCubos(D.objetivo)}</small></span></div>
+    <div class="track"><div class="fill" style="width:${Math.max(2,pct)}%"></div></div>
+    <div class="pm-s"><span>${D.futuro?`Empieza el ${fechaC(p.desde)}`:D.quedan?`Quedan <b>${cubosTxt(D.quedan)}</b> · ${D.dias} día${D.dias==1?"":"s"}`:"✓ ¡Todo hecho!"}</span><span class="pm-go">Ver plan ›</span></div>
+  </button>`;
+  $("pmGo").onclick=()=>showView("plan");
+}
+
+function renderPlan(){
+  const el=$("planBody"), p=planActual();
+  if(!p){
+    el.innerHTML=`<div class="card pempty"><div class="pe-ic">📋</div><h2>Planifica unos días</h2>
+      <p class="sub">Pon cuántos cubos de cada tipo hay que hacer entre dos fechas (por ejemplo, 4 de cada para Navidad). Cada jornada que guardes se resta sola y ves cuántos quedan.</p>
+      <button class="btn big" id="plNew" type="button">+ Crear plan</button></div>`;
+    return;
+  }
+  const D=planDatos(p), pct=D.objetivo?Math.round(D.hecho/D.objetivo*100):0;
+  const ritmo = D.dias&&D.quedan ? fmtCubos(Math.ceil(D.quedan/D.dias*10)/10) : "–";
+  const msg = D.acabado ? (D.quedan?`El plan terminó el ${fechaC(p.hasta)}. Faltaron ${cubosTxt(D.quedan)}.`:"✓ ¡Plan completado!")
+            : D.futuro ? `Empieza el ${fechaC(p.desde)}.`
+            : !D.quedan ? "✓ ¡Todo hecho! Si te piden más, súbelo en «Cambiar»." : "";
+
+  const filas = p.obj.map((o,i)=>{
+    const h=D.hechos[o.tipo]||0, q=Math.max(0,o.n-h), ex=Math.max(0,h-o.n), pe=Math.min(D.pend[o.tipo]||0,q), pic=tipoPic(o.tipo);
+    const cab=`<span class="im${pic?"":" gen"}">${pic||gildaSVG("_")}</span>`;
+    if(planEdit) return `<div class="tb pl">${cab}<div class="tbm">
+        <div class="tbt"><span class="tbn">${esc(o.tipo)}</span></div>
+        <div class="pedit"><span class="sub">${h?`Hechos ${fmtCubos(h)}`:"Sin empezar"}</span>
+          <div class="pstep"><button type="button" data-pm="${i}" data-d="-1" aria-label="Uno menos">−</button><span>${o.n}</span><button type="button" data-pm="${i}" data-d="1" aria-label="Uno más">+</button></div>
+          <button type="button" class="px" data-px="${i}" aria-label="Quitar del plan">×</button></div>
+      </div></div>`;
+    return `<div class="tb pl${q?"":" ok"}" data-pl="${i}" role="button" tabindex="0">${cab}<div class="tbm">
+        <div class="tbt"><span class="tbn">${esc(o.tipo)}</span><span class="tbv">${fmtCubos(h)}<small> / ${o.n}</small></span></div>
+        <div class="track"><div class="fill" style="width:${Math.min(100,h/o.n*100)}%"></div><div class="fill2" style="width:${pe/o.n*100}%"></div></div>
+        <div class="pq">${q?`Quedan <b>${fmtCubos(q)}</b>${pe?` <span class="pp">· ${fmtCubos(pe)} en «Por hacer»</span>`:""}`:`<span class="okt">✓ Hecho${ex?` · ${fmtCubos(ex)} de más`:""}</span>`}<span class="chev">›</span></div>
+      </div></div>`;
+  }).join("");
+
+  const sinPlan=S.tipos.filter(t=>!p.obj.some(o=>o.tipo===t));
+  const fuera=Object.values(D.fuera), enPlan=new Set(p.obj.map(o=>o.tipo)), cuenta=planCuenta(p);
+
+  // calendario del plan
+  let cal=DIAS_C.map(d=>`<div class="h">${d}</div>`).join("");
+  const fin=addDays(mondayOf(p.hasta),6), t=today();
+  for(let d=mondayOf(p.desde); d<=fin; d=addDays(d,1)){
+    const dt=parse(d), wd=dt.getDay(), dentro=d>=p.desde&&d<=p.hasta, x=D.porDia[d], n=x?Object.values(x).reduce((a,y)=>a+y.ok,0):0, otros=x?Object.values(x).reduce((a,y)=>a+y.n-y.ok,0):0;
+    cal+=`<div class="c${dentro?"":" out"}${n?" w":otros?" w2":""}${wd===6&&!planSab(p)?" sat":""}${d===t?" today":""}" ${dentro?`data-pdia="${d}"`:""}><span>${dt.getDate()}</span>${n?`<b>${fmtCubos(n)}</b>`:otros?`<b class="o">·</b>`:""}</div>`;
+  }
+  const dias=Object.keys(D.porDia).sort().reverse();
+  const ordT=tp=>{ const i=p.obj.findIndex(o=>o.tipo===tp); return i<0?999:i; };
+  const fila=d=>{
+    const x=D.porDia[d], dt=parse(d), tot=Object.values(x).reduce((a,y)=>a+y.ok,0), otros=Object.values(x).reduce((a,y)=>a+y.n-y.ok,0);
+    const tps=Object.keys(x).sort((a,b)=>ordT(a)-ordT(b)), ab=planAbierto===d;
+    const th=tps.slice(0,5).map(tp=>{ const pic=tipoPic(tp); return `<span class="im${pic?"":" gen"}">${pic||gildaSVG("_")}</span>`; }).join("")+(tps.length>5?`<span class="mas">+${tps.length-5}</span>`:"");
+    return `<div class="pday${ab?" ab":""}">
+      <div class="pdh" data-pdx="${d}" role="button" tabindex="0" aria-expanded="${ab}">
+        <div class="pdl"><span class="dn">${DIAS[dt.getDay()].slice(0,3)} ${dt.getDate()} ${MESES[dt.getMonth()].slice(0,3)}${d===t?` <em>hoy</em>`:""}</span>
+          <span class="dc">${tot?cubosTxt(tot):""}${otros?`<small>${tot?" + ":""}${fmtCubos(otros)} no cuenta${otros==1?"":"n"}</small>`:""}</span></div>
+        ${ab?"":`<div class="thumbs">${th}</div>`}<span class="pchev">${ab?"▴":"▾"}</span>
+      </div>
+      ${ab?`<div class="pdb">${tps.map(tp=>{ const pic=tipoPic(tp);
+        return `<div class="pdg${x[tp].ok?"":" no"}"><span class="im${pic?"":" gen"}">${pic||gildaSVG("_")}</span><div class="tx"><div class="nm">${esc(tp)}${ordT(tp)===999?` <small>(fuera del plan)</small>`:""}</div><div class="cb">${cubosDet(x[tp], k=>cuenta(tp,k))}</div></div><div class="n">× ${fmtCubos(x[tp].ok||x[tp].n)}</div></div>`; }).join("")}
+        <button type="button" class="link pdver" data-pdia="${d}">Ver el día completo (horas, ayudantes…) ›</button></div>`:""}
+    </div>`;
+  };
+  const ocultos = planTodos ? 0 : Math.max(0, dias.length-PLAN_DIAS_VISTOS);
+  const lista = dias.slice(0, dias.length-ocultos).map(fila).join("")
+    + (ocultos?`<button type="button" class="btn light pmas" id="plTodos">Ver ${ocultos} día${ocultos==1?"":"s"} más</button>`:"")
+    + (planTodos&&dias.length>PLAN_DIAS_VISTOS?`<button type="button" class="link pmenos" id="plMenos">Ver menos</button>`:"");
+
+  const otros=planes().filter(x=>x.id!==p.id).sort((a,b)=>b.desde.localeCompare(a.desde));
+
+  el.innerHTML=`
+  <div class="card phero">
+    <div class="ph-top"><div><div class="ph-k">Plan</div><div class="ph-n">${esc(p.nombre)}</div><div class="ph-d">${fechaC(p.desde)} – ${fechaC(p.hasta)}</div>${p.cubo?`<div class="ph-c">${icono(cuboDe(p.cubo))}Solo cuentan: <b>${esc(planCuboTxt(p).toLowerCase())}</b></div>`:""}</div>
+      <button class="ph-ed" id="plEdit" type="button">✎ Editar</button></div>
+    <div class="ph-big">${fmtCubos(D.hecho)}<small> de ${fmtCubos(D.objetivo)} cubos</small></div>
+    <div class="ph-track"><div class="ph-fill" style="width:${Math.max(1.5,pct)}%"></div></div>
+    <div class="ph-pct"><span>${pct}% hecho</span>${D.extra?`<span>+${fmtCubos(D.extra)} de más</span>`:""}</div>
+    <div class="ph-st">
+      <div><b>${fmtCubos(D.quedan)}</b><span>cubos quedan</span></div>
+      <div><b>${D.acabado?"–":D.dias}</b><span>días de trabajo</span></div>
+      <div><b>${ritmo}</b><span>cubos al día</span></div>
+    </div>
+    ${msg?`<div class="ph-msg">${msg}</div>`:`<div class="ph-note">Días contados ${planSab(p)?"con":"sin"} sábados, hoy incluido.</div>`}
+  </div>
+
+  <div class="card">
+    <div class="thead"><h2>Por tipo</h2><button class="btn light${planEdit?" on":""}" id="plObj" type="button">${planEdit?"✓ Listo":"± Cambiar"}</button></div>
+    <p class="sub" style="margin:4px 0 6px">${planEdit?"Sube o baja cuántos cubos hay que hacer de cada tipo.":"Toca un tipo para ver qué días lo hiciste."}</p>
+    <div class="tbs">${filas||`<div class="empty">No hay tipos en el plan.</div>`}</div>
+    ${planEdit&&sinPlan.length?`<h3>Añadir al plan</h3><div class="padd">${sinPlan.map(tp=>`<button type="button" data-pa="${esc(tp)}">+ ${esc(tp)}</button>`).join("")}</div>`:""}
+    ${!planEdit&&fuera.length?`<div class="pfuera"><b>No cuentan para el plan</b> (están apuntados igual en tus jornadas):<ul>${fuera.map(f=>`<li>${fmtCubos(f.n)} ${f.c?esc(cuboLower(f.c)):"sin cubo"} de ${esc(f.tipo)}${enPlan.has(f.tipo)?"":" <small>(tipo fuera del plan)</small>"}</li>`).join("")}</ul></div>`:""}
+  </div>
+
+  <div class="card" id="plDias">
+    <h2>Día a día</h2>
+    <div class="cal pcal">${cal}</div>
+    <div class="pleg"><span><i class="lw"></i>cubos hechos ese día</span><span><i class="lt"></i>hoy</span></div>
+    ${dias.length?`<p class="sub" style="margin:10px 0 0">Toca un día para ver qué hiciste.</p>`:""}
+    <div class="plist">${lista||`<div class="empty">Todavía no hay cubos apuntados en estas fechas.</div>`}</div>
+  </div>
+
+  ${otros.length?`<div class="card"><h2>Otros planes</h2>${otros.map(x=>`<button type="button" class="potro" data-pv="${x.id}"><span><b>${esc(x.nombre)}</b><small>${fechaC(x.desde)} – ${fechaC(x.hasta)}</small></span><span>${fmtCubos(planDatos(x).hecho)} / ${fmtCubos(x.obj.reduce((a,o)=>a+o.n,0))} ›</span></button>`).join("")}</div>`:""}
+  <button class="btn ghost big" id="plNew" type="button">+ Nuevo plan</button>`;
+}
+
+function guardarPlan(msg){ saveLocal(); renderPlan(); renderPlanMini(); if(msg) toast(msg); }
+
+function abrirTipoPlan(i){
+  const p=planActual(); if(!p||!p.obj[i]) return;
+  const pinta=()=>{
+    const o=p.obj[i], D=planDatos(p), h=D.hechos[o.tipo]||0, q=Math.max(0,o.n-h), pic=tipoPic(o.tipo);
+    const dias=Object.keys(D.porDia).filter(d=>D.porDia[d][o.tipo]).sort();
+    abrirHoja(`
+      <div class="hd"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="im${pic?"":" gen"}" style="width:52px;height:52px">${pic||gildaSVG("_")}</span>
+        <div style="min-width:0"><h2 style="margin:0">${esc(o.tipo)}</h2><div class="dt">Plan ${esc(p.nombre)}${p.cubo?` · ${esc(planCuboTxt(p).toLowerCase())}`:""}</div></div></div>
+        <button class="close" id="psClose" aria-label="Cerrar">×</button></div>
+      <div class="big">${fmtCubos(h)}<small style="font-size:20px;color:var(--muted)"> de ${o.n}</small></div>
+      <div class="sm">${q?`Quedan ${cubosTxt(q)}`:`✓ Hecho${h>o.n?` · ${fmtCubos(h-o.n)} de más`:""}`}</div>
+      <h3>Cuántos hay que hacer</h3>
+      <div class="step big3" style="margin-top:6px"><button type="button" id="psM" aria-label="Uno menos">−</button><div class="v">${o.n}</div><button type="button" id="psP" aria-label="Uno más">+</button></div>
+      <h3>Días que lo hiciste</h3>
+      ${dias.length?`<div class="dgl">${dias.map(d=>{ const x=D.porDia[d][o.tipo], dt=parse(d);
+        return `<div class="dg${x.ok?"":" no"}" data-pdia="${d}" role="button" tabindex="0" style="cursor:pointer"><div class="pdate"><b>${dt.getDate()}</b><span>${MESES[dt.getMonth()].slice(0,3)}</span></div><div class="tx"><div class="nm">${DIAS[dt.getDay()]}</div><div class="cb pcb">${cubosDet(x, k=>planCuenta(p)(o.tipo,k))}</div></div><div class="n">${x.ok?`× ${fmtCubos(x.ok)}`:`<small>no cuenta</small>`}</div></div>`; }).join("")}</div>`
+        : `<div class="empty">Todavía no has hecho ninguno en este plan.</div>`}
+      <div class="actions"><button class="btn light" id="psPend" type="button">+ Ponerlo en «Por hacer»</button></div>`);
+    $("psClose").onclick=cerrarDia;
+    $("psM").onclick=()=>{ if(o.n<=1) return toast("Para quitarlo del plan, usa «± Cambiar»"); o.n--; guardarPlan(); pinta(); };
+    $("psP").onclick=()=>{ o.n++; guardarPlan(); pinta(); };
+    $("psPend").onclick=()=>{ cerrarDia(); showView("registrar"); abrirPicker(null,"pend"); P.tipo=o.tipo; if(p.cubo&&cuboDe(p.cubo)){ P.cubo=p.cubo; irPaso(3); } else irPaso(2); };
+    $("daySheet").querySelectorAll("[data-pdia]").forEach(r=>r.onclick=()=>{ cerrarDia(); abrirDia(r.dataset.pdia); });
+  };
+  pinta();
+}
+
+function abrirFormPlan(p){
+  const nuevo=!p, t=today();
+  let n=4;
+  const cl=cubosLista(), ult=planes().slice().sort((a,b)=>(b.creado||"").localeCompare(a.creado||""))[0];
+  const cSel = nuevo ? (ult&&ult.cubo!==undefined ? ult.cubo : (cl.find(c=>c.id==="redondo-grande")?"redondo-grande":"")) : (p.cubo||"");
+  abrirHoja(`
+    <div class="hd"><h2 style="margin:0">${nuevo?"Nuevo plan":"Editar plan"}</h2><button class="close" id="pnClose" aria-label="Cerrar">×</button></div>
+    <div style="margin-top:14px"><label for="pnN">Nombre</label><input id="pnN" value="${esc(nuevo?"Navidad":p.nombre)}" placeholder="Ej.: Navidad"></div>
+    <div class="row" style="margin-top:10px"><div><label for="pnD">Desde</label><input type="date" id="pnD" value="${nuevo?t:p.desde}"></div><div><label for="pnH">Hasta</label><input type="date" id="pnH" value="${nuevo?addDays(t,17):p.hasta}"></div></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="pnS"${nuevo||planSab(p)?" checked":""}><span>Contar los sábados como días de trabajo</span></label>
+    <div class="calc" id="pnInfo"></div>
+    <div style="margin-top:12px"><label for="pnC">¿Qué cubos cuentan para el plan?</label>
+      <select id="pnC"><option value="">Cualquier cubo</option>${gruposCubos(cl).map(g=>`<optgroup label="${esc(g.n||"Otros")}">${g.l.map(c=>`<option value="${esc(c.id)}"${c.id===cSel?" selected":""}>${esc(cuboFull(c))}</option>`).join("")}</optgroup>`).join("")}</select>
+      <div class="sub" style="margin-top:4px">Los demás cubos los apuntas igual, pero no se restan del plan.</div></div>
+    ${nuevo?`<h3>Cubos de cada tipo</h3>
+      <div class="step big3" style="margin-top:6px"><button type="button" id="pnM">−</button><div class="v" id="pnV">${n}</div><button type="button" id="pnP">+</button></div>
+      <p class="sub" style="text-align:center;margin:4px 0 0">Luego puedes cambiar cada tipo por separado.</p>
+      <h3>Tipos que entran</h3>
+      ${S.tipos.map((tp,k)=>`<label class="chk pchk"><input type="checkbox" data-pt="${k}" checked><span>${esc(tp)}</span></label>`).join("")}`:""}
+    <div class="err" id="pnErr"></div>
+    <div class="actions"><button class="btn" id="pnOk" type="button">${nuevo?"Crear plan":"Guardar"}</button></div>
+    ${nuevo?"":`<button class="link" id="pnDel" style="display:block;margin:14px auto 0;color:var(--pepper)">🗑 Borrar este plan</button>`}`);
+  const info=()=>{ const a=$("pnD").value, b=$("pnH").value, s=$("pnS").checked; $("pnInfo").textContent = a&&b&&a<=b ? `${diasTrabajo(a,b,s)} días de trabajo${s?"":" (sin sábados)"}` : ""; };
+  info(); $("pnD").oninput=info; $("pnH").oninput=info; $("pnS").onchange=info;
+  $("pnClose").onclick=cerrarDia;
+  if(nuevo){
+    $("pnM").onclick=()=>{ if(n>1) n--; $("pnV").textContent=n; };
+    $("pnP").onclick=()=>{ n++; $("pnV").textContent=n; };
+  }
+  $("pnOk").onclick=()=>{
+    const nom=$("pnN").value.trim()||"Plan", a=$("pnD").value, b=$("pnH").value, cub=$("pnC").value||null, sab=$("pnS").checked;
+    if(!a||!b) return $("pnErr").textContent="Pon las dos fechas";
+    if(a>b) return $("pnErr").textContent="La fecha «Hasta» va después de «Desde»";
+    if(nuevo){
+      const tps=[...document.querySelectorAll("[data-pt]")].filter(c=>c.checked).map(c=>S.tipos[+c.dataset.pt]);
+      if(!tps.length) return $("pnErr").textContent="Elige al menos un tipo";
+      const np={id:uid(), nombre:nom, desde:a, hasta:b, cubo:cub, sabados:sab, obj:tps.map(tipo=>({tipo, n})), creado:new Date().toISOString()};
+      planes().push(np); planVer=np.id; planEdit=false;
+      cerrarDia(); guardarPlan(`Plan creado: ${cubosTxt(n*tps.length)}`);
+    } else {
+      Object.assign(p,{nombre:nom, desde:a, hasta:b, cubo:cub, sabados:sab}); cerrarDia(); guardarPlan("Plan guardado");
+    }
+  };
+  if(!nuevo) armarBorrado($("pnDel"), "¿Seguro? Toca otra vez para borrarlo", "Las jornadas no se borran, solo el plan.", ()=>{
+    S.planes=planes().filter(x=>x.id!==p.id); planVer=null; cerrarDia(); guardarPlan("Plan borrado");
+  });
+}
+
+$("v-plan").addEventListener("click", e=>{
+  const g=s=>e.target.closest(s);
+  const p=planActual();
+  if(g("#plNew")) return abrirFormPlan(null);
+  if(g("#plEdit")) return abrirFormPlan(p);
+  if(g("#plObj")){ planEdit=!planEdit; return renderPlan(); }
+  let b;
+  if((b=g("[data-pm]"))){ const o=p.obj[+b.dataset.pm]; const v=o.n+Number(b.dataset.d); if(v<1) return toast("Para quitarlo del plan, toca ×"); o.n=v; return guardarPlan(); }
+  if((b=g("[data-px]"))){ const o=p.obj[+b.dataset.px]; p.obj.splice(+b.dataset.px,1); return guardarPlan(`Quitado del plan: ${o.tipo}`); }
+  if((b=g("[data-pa]"))){ const ns=p.obj.map(o=>o.n), def=ns.sort((x,y)=>ns.filter(v=>v===y).length-ns.filter(v=>v===x).length)[0]||4;
+    p.obj.push({tipo:b.dataset.pa, n:def}); return guardarPlan(`Añadido: ${b.dataset.pa}`); }
+  if((b=g("[data-pv]"))){ planVer=b.dataset.pv; planEdit=false; renderPlan(); return window.scrollTo({top:0}); }
+  if((b=g("[data-pl]"))) return abrirTipoPlan(+b.dataset.pl);
+  if((b=g("[data-pdx]"))){ planAbierto = planAbierto===b.dataset.pdx ? null : b.dataset.pdx; return renderPlan(); }
+  if(g("#plTodos")){ planTodos=true; return renderPlan(); }
+  if(g("#plMenos")){ planTodos=false; renderPlan(); const c=$("plDias"); return c&&window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-70}); }
+  if((b=g("[data-pdia]"))) return abrirDia(b.dataset.pdia);
+});
+$("v-plan").addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-pl],[data-pdia],[data-pdx]")){ e.preventDefault(); e.target.click(); } });
+
+function planToast(j){
+  const p=planActual(); if(!p||j.fecha<p.desde||j.fecha>p.hasta||!(j.gildas||[]).length) return "";
+  const D=planDatos(p); return D.quedan ? ` · quedan ${cubosTxt(D.quedan)}` : " · ✓ plan hecho";
+}
+
+/* mostrar u ocultar el plan (no borra nada) */
+function aplicarPlanOculto(){ $("tabs").classList.toggle("sinplan", !!S.planOculto); if(S.planOculto&&view==="plan") showView("registrar"); }
+function renderPlanAjustes(){
+  const el=$("planAj"); if(!el) return;
+  const p=planActual(), D=p&&planDatos(p);
+  el.innerHTML=`<h2>Plan</h2>
+    <p class="sub" style="margin-top:-6px">Para épocas de mucho trabajo, como Navidad. Si lo ocultas no se borra nada: al volver a mostrarlo sale igual y con todo al día.</p>
+    ${p?`<div class="pajp">📋 <b>${esc(p.nombre)}</b> · ${fechaC(p.desde)} – ${fechaC(p.hasta)}<br><span class="sub">${fmtCubos(D.hecho)} de ${fmtCubos(D.objetivo)} cubos${D.quedan?` · quedan ${fmtCubos(D.quedan)}`:" · ✓ hecho"}</span></div>`:""}
+    <div class="actions" style="margin-top:0"><button class="btn${S.planOculto?"":" ghost"}" id="plTog" type="button">${S.planOculto?"👁 Mostrar el plan":"Ocultar el plan"}</button></div>
+    <div class="sub" style="margin-top:8px">${S.planOculto?"Ahora está oculto: no salen la pestaña «Plan» ni su tarjeta en Registrar.":"Ahora se ven la pestaña «Plan» y su tarjeta en Registrar."}</div>`;
+  $("plTog").onclick=()=>{ S.planOculto=!S.planOculto; saveLocal(); aplicarPlanOculto(); renderPlanMini(); renderPlanAjustes(); toast(S.planOculto?"Plan oculto · no se ha borrado nada":"Plan visible otra vez"); };
+}
 /* ---------- render ---------- */
 function renderAll(){
-  if(view==="registrar"){ renderHoy(); renderPend(); }
+  aplicarPlanOculto();
+  if(view==="registrar"){ renderHoy(); renderPend(); renderPlanMini(); }
+  if(view==="plan") renderPlan();
   if(view==="semana") renderSemana();
   if(view==="mes") renderMes();
-  if(view==="tipos"){ renderTipos(); renderAjustes(); renderCubos(); renderGal(); renderAyudantes(); }
+  if(view==="tipos"){ renderPlanAjustes(); renderTipos(); renderAjustes(); renderCubos(); renderGal(); renderAyudantes(); }
 }
 
 resetForm(); renderTimer(); renderAll(); setStatus();
