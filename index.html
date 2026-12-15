@@ -344,6 +344,17 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
   h1{font-size:22px}
 }
 /* por hacer y ayudantes */
+.ptabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:14px 0 0;padding-top:6px}
+.ptabs>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 2px;font:600 13px "DM Sans";color:var(--muted);cursor:pointer}
+.ptabs b{font-family:Fraunces,serif;font-size:21px;line-height:1;color:var(--ink)}
+.ptabs .on{background:var(--olive);border-color:var(--olive);color:#e3e9cf}
+.ptabs .on b{color:#fff}
+.ptabs small{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--gold);color:#fff;font:700 12px "DM Sans";box-shadow:0 0 0 2px var(--card)}
+.ptabs .mas{color:var(--olive);border-style:dashed;background:transparent}
+.ptabs .mas b{color:var(--olive)}
+.ptabs .mas input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.late{color:var(--pepper);font-weight:600}
+
 .cfh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cfb{font-family:Fraunces,serif;font-size:34px;color:var(--olive);line-height:1}
 .cfr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
@@ -893,7 +904,7 @@ function terminarEn(end){ // resumen antes de guardar
   const ayu=ayuDeActivo(a,end), turnos=end.getHours()<15?["m"]:["m","t"];
   const pinta=()=>{
     const H=S.hechos||[], L=S.pendientes||[], n=H.reduce((x,h)=>x+(Number(h.cubos)||0),0);
-    const sin=L.map((g,i)=>({g,i})).filter(x=>turnos.includes(x.g.turno||"m")), ns=sin.reduce((x,y)=>x+(Number(y.g.cubos)||0),0);
+    const sin=L.map((g,i)=>({g,i})).filter(x=>turnos.includes(x.g.turno||"m")&&diaDe(x.g)===today()), ns=sin.reduce((x,y)=>x+(Number(y.g.cubos)||0),0);
     const fila=(g,btn)=>{ const c=cuboDe(g.cubo); return `<div class="cfr"><div><div class="nm">${esc(g.tipo)}</div><div class="cb">${cuboNombre(g)?`${icono(c)}${esc(cuboNombre(g))}`:"Sin cubo"}</div></div><b>× ${fmtCubos(Number(g.cubos)||0)}</b>${btn||""}</div>`; };
     abrirHoja(`
       <div class="hd"><div><div class="dt">Antes de guardar</div><h2 style="margin:2px 0 0">¿Guardamos la jornada?</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
@@ -1257,7 +1268,7 @@ function abrirPicker(k, dest, turno){
   galTipo=null; verImg=null; dest=dest||"form";
   const L = dest==="pend" ? (S.pendientes||[]) : F.gildas;
   const g = k!=null ? L[k] : null;
-  P = { k, dest, tipo:g?g.tipo:null, cubo:g&&g.cubo?cuboId(g.cubo):null, n:g?(Number(g.cubos)||1):1, turno:g?(g.turno||"m"):(turno||turnoAhora()) };
+  P = { k, dest, tipo:g?g.tipo:null, cubo:g&&g.cubo?cuboId(g.cubo):null, n:g?(Number(g.cubos)||1):1, turno:g?(g.turno||"m"):(turno||turnoAhora()), dia:g?(g.dia||today()):pendDiaVer() };
   P.paso = g ? (P.cubo ? 3 : 2) : 1;
   renderPicker(); $("pickSheet").scrollTop=0;
   $("pickOv").classList.remove("hide"); document.body.style.overflow="hidden";
@@ -1311,12 +1322,12 @@ $("pickSheet").addEventListener("click", e=>{
   if(t.closest("#pMas")){ P.n = P.n<1 ? 1 : Math.min(99,P.n+1); renderPicker(); return; }
   if(t.closest("#pOk") && P.tipo && P.cubo){
     const pend=P.dest==="pend", L = pend ? (S.pendientes=S.pendientes||[]) : F.gildas;
-    const item={tipo:P.tipo, cubo:P.cubo, cuboN:cuboFull(cuboDe(P.cubo)), cubos:P.n}; if(pend) item.turno=P.turno;
+    const item={tipo:P.tipo, cubo:P.cubo, cuboN:cuboFull(cuboDe(P.cubo)), cubos:P.n}; if(pend){ item.turno=P.turno; item.dia=P.dia; }
     if(P.k!=null) L[P.k]=item;
-    else { const ex=L.find(x=>x.tipo===P.tipo&&cuboId(x.cubo||"")===P.cubo&&(!pend||(x.turno||"m")===P.turno)); if(ex) ex.cubos=(Number(ex.cubos)||0)+P.n; else L.push(item); }
+    else { const ex=L.find(x=>x.tipo===P.tipo&&cuboId(x.cubo||"")===P.cubo&&(!pend||((x.turno||"m")===P.turno&&(x.dia||today())===P.dia))); if(ex) ex.cubos=(Number(ex.cubos)||0)+P.n; else L.push(item); }
     cerrarPicker();
     if(pend){ saveLocal(); renderPend(); } else renderGRows();
-    toast(P.k!=null?"Gilda cambiada":`${pend?`Por hacer (${P.turno==="t"?"tarde":"mañana"})`:"Añadido"}: ${fmtCubos(P.n)} × ${P.tipo}`);
+    toast(P.k!=null?"Gilda cambiada":`${pend?`${diaTab(P.dia)} · ${P.turno==="t"?"tarde":"mañana"}`:"Añadido"}: ${fmtCubos(P.n)} × ${P.tipo}`);
   }
 });
 $("pickOv").addEventListener("click", e=>{ if(e.target.id==="pickOv") cerrarPicker(); });
@@ -2134,10 +2145,15 @@ $("ovSave").onclick = async ()=>{
 /* ---------- POR HACER (mañana / tarde, con ✓ por cubo) ---------- */
 const turnoAhora = () => new Date().getHours() < 15 ? "m" : "t";
 const TURNOS = [{k:"m", n:"Mañana", ic:"☀️"}, {k:"t", n:"Tarde", ic:"🌙"}];
+let pendDia=null;
+const pendDiaVer = () => (!pendDia || pendDia<today()) ? today() : pendDia;
+const diaDe = g => { const d=g.dia||today(); return d<today()?today():d; }; // lo que se quedó sin hacer pasa a hoy
+const diaTab = d => d===today() ? "Hoy" : `${DIAS[parse(d).getDay()].slice(0,3)} ${parse(d).getDate()}`;
+const atrasoTxt = g => { const d=g.dia; if(!d||d>=today()) return ""; return d===addDays(today(),-1) ? "de ayer" : `del ${fechaC(d)}`; };
 function pendRowHTML(g,i){
   const c=cuboDe(g.cubo), pic=tipoPic(g.tipo);
   return `<div class="gitem pend${pic?"":" noimg"}" data-k="${i}">${pic?`<div class="im">${pic}</div>`:""}
-    <div><div class="nm">${esc(g.tipo)}</div><div class="cb">${cuboNombre(g)?`${icono(c)}${esc(cuboNombre(g))}`:"Sin cubo"}</div></div>
+    <div><div class="nm">${esc(g.tipo)}</div><div class="cb">${cuboNombre(g)?`${icono(c)}${esc(cuboNombre(g))}`:"Sin cubo"}${atrasoTxt(g)?` · <span class="late">${atrasoTxt(g)}</span>`:""}</div></div>
     <div class="n">× ${fmtCubos(Number(g.cubos)||0)}</div>
     <div class="pb"><button class="ok" type="button" data-ok="${i}">✓ Terminado</button><button class="del" type="button" data-del="${i}">Eliminar</button></div></div>`;
 }
@@ -2151,12 +2167,24 @@ function hechoRowHTML(h){
 }
 function renderPend(){
   const el=$("pendCard"); if(!el) return;
-  const L=S.pendientes||[], H=S.hechos||[], sum=l=>l.reduce((a,g)=>a+(Number(g.cubos)||0),0), tot=sum(L), th=sum(H);
-  const pill = L.length ? `<span class="pill">quedan ${cubosTxt(tot)}</span>` : H.length ? `<span class="pill ok">✓ todo hecho</span>` : "";
-  const sub = L.length ? "Toca <b>✓ Terminado</b> al acabar cada cubo: cuenta en el plan al momento, aunque la jornada siga en pausa."
-            : H.length ? "No queda nada por hacer." : "¿Ya sabes qué cubos te tocan? Apúntalos en la mañana y en la tarde, y ve tocando «Terminado» al acabar cada uno.";
+  const Lall=S.pendientes||[], H=S.hechos||[], sum=l=>l.reduce((a,g)=>a+(Number(g.cubos)||0),0), th=sum(H);
+  const t0=today(), dv=pendDiaVer(), esHoy=dv===t0, man=addDays(t0,1);
+  const largo = d => { const x=parse(d); return `${DIAS[x.getDay()].toLowerCase()} ${x.getDate()}`; };
+  const MAXF=3; // hoy + 3 días con cubos (o el que estás mirando)
+  let fut=[...new Set(Lall.map(diaDe))].filter(d=>d>t0).sort().slice(0,MAXF);
+  if(dv>t0 && !fut.includes(dv)){ fut=fut.slice(0,MAXF-1); fut.push(dv); fut.sort(); }
+  const dias=[t0, ...fut];
+  const tabs=`<div class="ptabs" role="tablist">${dias.map(d=>{ const n=sum(Lall.filter(g=>diaDe(g)===d));
+      const x=parse(d), top=d===t0?"Hoy":DIAS[x.getDay()].slice(0,3);
+      return `<button type="button" role="tab" aria-selected="${d===dv}" aria-label="${d===t0?"Hoy":largo(d)}${n?`, ${cubosTxt(n)}`:""}" class="${d===dv?"on":""}" data-pdd="${d}">${top}<b>${x.getDate()}</b>${n?`<small>${fmtCubos(n)}</small>`:""}</button>`; }).join("")}
+    ${dias.length<4?`<label class="mas">Otro día<b>+</b><input type="date" id="pdOtro" min="${t0}" aria-label="Apuntar cubos para otro día"></label>`:""}</div>`;
+  const vis=Lall.map((g,i)=>({g,i})).filter(x=>diaDe(x.g)===dv), L=vis.map(x=>x.g), tot=sum(L);
+  const pill = L.length ? `<span class="pill">${esHoy?"quedan ":""}${cubosTxt(tot)}</span>` : esHoy&&H.length ? `<span class="pill ok">✓ todo hecho</span>` : "";
+  const sub = !esHoy ? `Cubos para el <b>${largo(dv)}</b>. Ese día te saldrán en «Hoy».`
+            : L.length ? "Toca <b>✓ Terminado</b> al acabar cada cubo: cuenta en el plan al momento, aunque la jornada siga en pausa."
+            : H.length ? "No queda nada por hacer hoy." : "¿Ya sabes qué cubos te tocan? Apúntalos en la mañana y en la tarde, y ve tocando «Terminado» al acabar cada uno.";
   const secc = TURNOS.map(t=>{
-    const idx=L.map((g,i)=>({g,i})).filter(x=>(x.g.turno||"m")===t.k), n=sum(idx.map(x=>x.g));
+    const idx=vis.filter(x=>(x.g.turno||"m")===t.k), n=sum(idx.map(x=>x.g));
     return `<div class="turno"><h3>${t.ic} ${t.n}${n?` <span class="tn">· ${cubosTxt(n)}</span>`:""}</h3><button class="add" type="button" data-padd="${t.k}">+ Añadir</button></div>
       ${idx.length?idx.map(x=>pendRowHTML(x.g,x.i)).join(""):`<div class="tvacio">Nada apuntado.</div>`}`;
   }).join("");
@@ -2172,10 +2200,12 @@ function renderPend(){
       ${!S.activo&&!enForm&&S.formManual?`<div class="actions" style="margin-top:6px"><button class="btn" id="pdFin" type="button" style="flex:1">Pasar ${cubosTxt(th)} a la jornada</button></div>`:""}
     </div>` : "";
   el.innerHTML = `<div class="thead"><h2>Por hacer</h2>${pill}</div>
-    <p class="sub" style="margin:4px 0 0">${sub}</p>
+    ${tabs}
+    <p class="sub" style="margin:10px 0 0">${sub}</p>
     ${secc}
-    ${L.length>1?`<button class="link todos" id="pdTodos" type="button">Marcar todo como hecho</button>`:""}
+    ${esHoy&&L.length>1?`<button class="link todos" id="pdTodos" type="button">Marcar todo como hecho</button>`:""}
     ${hs}`;
+  const o=$("pdOtro"); if(o) o.onchange=()=>{ const v=o.value; if(!v) return; if(v<t0) return toast("Elige hoy o un día que venga"); pendDia=v; renderPend(); };
 }
 function hechoNuevo(g, n){
   const d=new Date();
@@ -2202,16 +2232,16 @@ function marcarHecho(i){
   toast(`✓ ${fmtCubos(n)} × ${g.tipo}${quedanTxt()}`);
 }
 function marcarTodos(){
-  const L=S.pendientes||[]; if(!L.length) return;
+  const L=(S.pendientes||[]).filter(g=>diaDe(g)===today()); if(!L.length) return;
   const hs=L.map(g=>hechoNuevo(g, Number(g.cubos)||0)), n=hs.reduce((a,h)=>a+h.cubos,0);
-  (S.hechos??=[]).push(...hs); S.pendientes=[]; alForm(hs); saveLocal(); renderPend(); renderPlanMini();
+  (S.hechos??=[]).push(...hs); S.pendientes=(S.pendientes||[]).filter(g=>!L.includes(g)); alForm(hs); saveLocal(); renderPend(); renderPlanMini();
   toast(`✓ ${cubosTxt(n)} hechos${quedanTxt()}`);
 }
 function deshacer(id){
   const H=S.hechos||[], i=H.findIndex(h=>h.id===id); if(i<0) return;
   const h=H.splice(i,1)[0], L=(S.pendientes??=[]);
-  const ex=L.find(x=>x.tipo===h.tipo&&cuboId(x.cubo||"")===cuboId(h.cubo||"")&&(x.turno||"m")===(h.turno||"m"));
-  if(ex) ex.cubos=Math.round(((Number(ex.cubos)||0)+h.cubos)*10)/10; else L.push({tipo:h.tipo, cubo:h.cubo, cuboN:h.cuboN, cubos:h.cubos, turno:h.turno||"m"});
+  const ex=L.find(x=>x.tipo===h.tipo&&cuboId(x.cubo||"")===cuboId(h.cubo||"")&&(x.turno||"m")===(h.turno||"m")&&diaDe(x)===today());
+  if(ex) ex.cubos=Math.round(((Number(ex.cubos)||0)+h.cubos)*10)/10; else L.push({tipo:h.tipo, cubo:h.cubo, cuboN:h.cuboN, cubos:h.cubos, turno:h.turno||"m", dia:today()});
   saveLocal(); renderPend(); renderPlanMini(); toast(`↺ Vuelve a «Por hacer»: ${h.tipo}`);
 }
 function pasarPendientes(){ // pasa a la jornada solo los cubos marcados con ✓
@@ -2233,6 +2263,7 @@ $("pendCard").addEventListener("click", e=>{
   if((b=g("[data-ok]"))) return marcarHecho(+b.dataset.ok);
   if((b=g("[data-und]"))) return deshacer(b.dataset.und);
   if((b=g("[data-del]"))){ const L=S.pendientes||[], it=L[+b.dataset.del]; L.splice(+b.dataset.del,1); saveLocal(); renderPend(); renderPlanMini(); if(it) toast(`Quitado: ${fmtCubos(it.cubos)} × ${it.tipo}`); return; }
+  if((b=g("[data-pdd]"))){ pendDia=b.dataset.pdd; return renderPend(); }
   if((b=g("[data-padd]"))) return abrirPicker(null,"pend",b.dataset.padd);
   if(g("#pdTodos")) return marcarTodos();
   if(g("#pdFin")) return terminarPend();
@@ -2534,7 +2565,7 @@ function planDatos(p){
     x.n+=n; if(ok) x.ok+=n; x.cubos[c]=(x.cubos[c]||0)+n; if(c&&g.cuboN) x["n_"+c]=g.cuboN;
   });
   const t=today(), enCurso=t>=p.desde&&t<=p.hasta, pend={};
-  if(enCurso) (S.pendientes||[]).forEach(g=>{ if(cuenta(g.tipo, g.cubo?cuboId(g.cubo):"")) pend[g.tipo]=(pend[g.tipo]||0)+(Number(g.cubos)||0); });
+  if(enCurso) (S.pendientes||[]).forEach(g=>{ if(diaDe(g)<=p.hasta && cuenta(g.tipo, g.cubo?cuboId(g.cubo):"")) pend[g.tipo]=(pend[g.tipo]||0)+(Number(g.cubos)||0); });
   const objetivo=p.obj.reduce((a,o)=>a+o.n,0);
   const quedan=p.obj.reduce((a,o)=>a+Math.max(0,o.n-(hechos[o.tipo]||0)),0);
   const extra=p.obj.reduce((a,o)=>a+Math.max(0,(hechos[o.tipo]||0)-o.n),0);
