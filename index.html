@@ -344,6 +344,17 @@ textarea.tname{resize:none;font-size:17px;font-weight:600;line-height:1.3}
   h1{font-size:22px}
 }
 /* por hacer y ayudantes */
+.cfh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cfb{font-family:Fraunces,serif;font-size:34px;color:var(--olive);line-height:1}
+.cfr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.cfr:first-of-type{border-top:0}
+.cfr .nm{font-weight:700;font-size:15px}
+.cfr .cb{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);margin-top:1px}
+.cfr>b{font-family:Fraunces,serif;font-size:19px;color:var(--olive);font-weight:600;white-space:nowrap}
+.cfw{background:#fbf0d6;border-radius:12px;padding:12px;margin-top:14px;font-size:14px;line-height:1.4}
+.cfw .cfr{border-color:#efdfb5}
+.cfok{border:0;border-radius:10px;height:38px;padding:0 12px;background:var(--olive);color:#fff;font:700 13px "DM Sans";cursor:pointer;white-space:nowrap}
+
 .gitem.pend{grid-template-columns:52px minmax(0,1fr) auto;row-gap:8px}
 .gitem.pend.noimg{grid-template-columns:minmax(0,1fr) auto}
 .gitem .pb{grid-column:1/-1;display:flex;gap:8px}
@@ -875,7 +886,32 @@ function trabajadoMs(a, hasta){ return Math.max(0, hasta - new Date(a.inicio) - 
 function olvidado(){ return S.activo && (Date.now()-new Date(S.activo.inicio)) > OLVIDO_H*3600000; }
 let avisoMostrado=false;
 
-function terminarEn(end){ // con cronómetro: guarda la jornada directamente, sin formulario
+function terminarEn(end){ // resumen antes de guardar
+  const a=S.activo; if(!a) return;
+  const ini=new Date(a.inicio), m=Math.round(trabajadoMs(a,end)/60000), pz=Math.round(pausaMs(a,end)/60000);
+  if(m<1){ store.setActivo(null).catch(failMsg); return toast("Menos de un minuto: no se guarda"); }
+  const ayu=ayuDeActivo(a,end), turnos=end.getHours()<15?["m"]:["m","t"];
+  const pinta=()=>{
+    const H=S.hechos||[], L=S.pendientes||[], n=H.reduce((x,h)=>x+(Number(h.cubos)||0),0);
+    const sin=L.map((g,i)=>({g,i})).filter(x=>turnos.includes(x.g.turno||"m")), ns=sin.reduce((x,y)=>x+(Number(y.g.cubos)||0),0);
+    const fila=(g,btn)=>{ const c=cuboDe(g.cubo); return `<div class="cfr"><div><div class="nm">${esc(g.tipo)}</div><div class="cb">${cuboNombre(g)?`${icono(c)}${esc(cuboNombre(g))}`:"Sin cubo"}</div></div><b>× ${fmtCubos(Number(g.cubos)||0)}</b>${btn||""}</div>`; };
+    abrirHoja(`
+      <div class="hd"><div><div class="dt">Antes de guardar</div><h2 style="margin:2px 0 0">¿Guardamos la jornada?</h2></div><button class="close" id="dClose" aria-label="Cerrar">×</button></div>
+      <div class="cfh"><span class="cfb">${fmt(m)}</span><span class="sub">${hhmm(ini)} – ${hhmm(end)}${pz?` · ${pz<60?pz+" min":fmt(pz)} de descanso`:""}</span></div>
+      ${ayu.length?`<div class="chips" style="margin-top:8px">${ayu.map(x=>`<span class="chip ay">👤 ${esc(x.nombre)} · <b>${fmt(x.minutos)}</b></span>`).join("")}</div>`:""}
+      <h3>✓ Cubos terminados${n?` · ${cubosTxt(n)}`:""}</h3>
+      ${H.length?H.map(h=>fila(h)).join(""):`<div class="tvacio">No has marcado ningún cubo como «Terminado».</div>`}
+      ${sin.length?`<div class="cfw"><b>⚠️ Te ${ns==1?"queda":"quedan"} ${cubosTxt(ns)} de ${turnos.length>1?"hoy":"la mañana"} sin marcar.</b> Si ya ${ns==1?"lo has hecho, márcalo":"los has hecho, márcalos"} aquí:
+        ${sin.map(x=>fila(x.g, `<button class="cfok" type="button" data-cok="${x.i}">✓ Terminado</button>`)).join("")}</div>`:""}
+      <div class="actions"><button class="btn" id="cfOk" style="flex:1">Guardar jornada</button><button class="btn ghost" id="cfX">Volver</button></div>
+      <p class="sub" style="text-align:center;margin:8px 0 0">Con «Volver» el cronómetro sigue en marcha.</p>`);
+    $("dClose").onclick=$("cfX").onclick=cerrarDia;
+    $("cfOk").onclick=()=>{ cerrarDia(); guardarCrono(end); };
+    $("daySheet").querySelectorAll("[data-cok]").forEach(b=>b.onclick=()=>{ marcarHecho(+b.dataset.cok); pinta(); });
+  };
+  pinta();
+}
+function guardarCrono(end){ // guarda la jornada del cronómetro, sin formulario
   const a=S.activo; if(!a) return;
   const ini=new Date(a.inicio), m=Math.round(trabajadoMs(a,end)/60000), pz=Math.round(pausaMs(a,end)/60000);
   if(m<1){ store.setActivo(null).catch(failMsg); return toast("Menos de un minuto: no se guarda"); }
