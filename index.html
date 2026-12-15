@@ -631,6 +631,7 @@ nav.sinplan button[data-v=plan]{display:none}
       <div id="bkConfirm"></div>
       <textarea class="copybox hide" id="bkBox" readonly></textarea>
     </div>
+    <div class="card" id="manAj"></div>
     <div class="card" id="planAj"></div>
     <div class="card">
       <h2>Borrar jornadas</h2>
@@ -748,7 +749,7 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
 
 /* ---------- almacenamiento: nube (db) o local ---------- */
 const LKEY = "gildas-v1";
-function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; S.pendientes=Array.isArray(d.pendientes)?d.pendientes:[]; S.ayudantes=Array.isArray(d.ayudantes)?d.ayudantes:[]; S.planes=Array.isArray(d.planes)?d.planes:[]; S.planOculto=!!d.planOculto; S.hechos=Array.isArray(d.hechos)?d.hechos:[]; } }catch(e){} }
+function loadLocal(){ try{ const d = JSON.parse(localStorage.getItem(LKEY)||"null"); if(d){ S.jornadas=d.jornadas||[]; S.tipos=d.tipos?.length?d.tipos:DEFAULT_TIPOS.slice(); S.tiposArch=Array.isArray(d.tiposArch)?d.tiposArch:[]; S.activo=d.activo||null; S.pagos=d.pagos||{}; S.avisos=d.avisos||{}; S.dibujos=d.dibujos||{}; S.imagenes=Array.isArray(d.imagenes)?d.imagenes:null; S.basesVistas=d.basesVistas||null; S.cubos=Array.isArray(d.cubos)&&d.cubos.length&&d.cubos.every(c=>"grupo" in c)?d.cubos:null; S.imgCubos=Array.isArray(d.imgCubos)?d.imgCubos:null; S.basesCubosVistas=d.basesCubosVistas||null; S.gildasNuevas=Array.isArray(d.gildasNuevas)?d.gildasNuevas:null; S.pendientes=Array.isArray(d.pendientes)?d.pendientes:[]; S.ayudantes=Array.isArray(d.ayudantes)?d.ayudantes:[]; S.planes=Array.isArray(d.planes)?d.planes:[]; S.planOculto=!!d.planOculto; S.hechos=Array.isArray(d.hechos)?d.hechos:[]; S.formManual=!!d.formManual; } }catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LKEY, JSON.stringify(S)); }catch(e){} }
 
 async function retry(fn){ try{ return await fn(); }catch(e){ if(e && e.code==="unavailable"){ await new Promise(r=>setTimeout(r,500+Math.random()*800)); return fn(); } throw e; } }
@@ -795,6 +796,7 @@ const store = {
       if(Array.isArray(data.hechos)){ const hm={}; (S.hechos||[]).forEach(h=>hm[h.id]=h); data.hechos.forEach(h=>{ if(h&&h.id) hm[h.id]=h; }); S.hechos=Object.values(hm); }
       if(Array.isArray(data.planes)){ const pm={}; (S.planes||[]).forEach(p=>pm[p.id]=p); data.planes.forEach(p=>{ if(p&&p.id&&Array.isArray(p.obj)) pm[p.id]=p; }); S.planes=Object.values(pm); }
       if("planOculto" in data) S.planOculto=!!data.planOculto;
+      if("formManual" in data) S.formManual=!!data.formManual;
       syncBases(); quitarGildaNombres();
       saveLocal(); renderAll(); refreshSelects(); return;
     }
@@ -873,21 +875,24 @@ function trabajadoMs(a, hasta){ return Math.max(0, hasta - new Date(a.inicio) - 
 function olvidado(){ return S.activo && (Date.now()-new Date(S.activo.inicio)) > OLVIDO_H*3600000; }
 let avisoMostrado=false;
 
-function terminarEn(end){
-  const a=S.activo, ini=new Date(a.inicio);
-  const pz=Math.round(pausaMs(a,end)/60000);
-  resetForm();
-  $("fFecha").value = ymd(ini);
-  setModo("horas");
-  $("fIni").value = hhmm(ini);
-  $("fFin").value = hhmm(end);
-  $("fPausa").value = pz || "";
-  updateCalc();
-  F.ayu=ayuDeActivo(a,end); renderARows();
-  const np=pasarPendientes();
-  store.setActivo(null).catch(failMsg);
-  $("formCard").scrollIntoView({behavior:"smooth"});
-  toast(np?"Revisa las gildas y guarda":(S.pendientes||[]).length?"No marcaste ningún cubo como hecho. Apúntalos y guarda":"Apunta las gildas y guarda");
+function terminarEn(end){ // con cronómetro: guarda la jornada directamente, sin formulario
+  const a=S.activo; if(!a) return;
+  const ini=new Date(a.inicio), m=Math.round(trabajadoMs(a,end)/60000), pz=Math.round(pausaMs(a,end)/60000);
+  if(m<1){ store.setActivo(null).catch(failMsg); return toast("Menos de un minuto: no se guarda"); }
+  const H=(S.hechos||[]).slice(), gildas=[];
+  H.forEach(h=>{ const ex=gildas.find(x=>x.tipo===h.tipo&&cuboId(x.cubo||"")===cuboId(h.cubo||""));
+    if(ex) ex.cubos=Math.round((ex.cubos+(Number(h.cubos)||0))*10)/10; else gildas.push({tipo:h.tipo, cubo:h.cubo||"", cuboN:cuboNombre(h), cubos:Number(h.cubos)||0}); });
+  const j={ id:uid(), fecha:ymd(ini), minutos:m, gildas, nota:"", inicio:hhmm(ini), fin:hhmm(end), pausa:pz,
+            ayudantes:ayuDeActivo(a,end), actualizado:new Date().toISOString() };
+  const ids=new Set(H.map(h=>h.id));
+  S.hechos=(S.hechos||[]).filter(h=>!ids.has(h.id)); saveLocal(); // antes de guardar: el plan nunca los cuenta dos veces
+  const n=gildas.reduce((x,g)=>x+g.cubos,0);
+  store.saveJornada(j).then(()=>{
+    store.setActivo(null).catch(failMsg);
+    if(F.dePend) resetForm();
+    renderPend(); renderPlanMini();
+    toast(`Guardado: ${fmt(m)} · ${n?cubosTxt(n):"sin cubos"}${planToast(j)}`);
+  }).catch(e=>{ S.hechos=[...(S.hechos||[]), ...H]; saveLocal(); renderPend(); failMsg(e); });
 }
 
 function renderTimer(){
@@ -1281,12 +1286,13 @@ $("pickSheet").addEventListener("click", e=>{
 $("pickOv").addEventListener("click", e=>{ if(e.target.id==="pickOv") cerrarPicker(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("pickOv").classList.contains("hide")) cerrarPicker(); });
 
+function formVis(){ $("formCard").classList.toggle("hide", !(S.formManual||F.id)); }
 function resetForm(){
   F = { id:null, modo:F.modo, gildas:[], ayu:[] };
   $("fFecha").value=today(); $("fIni").value=""; $("fFin").value=""; $("fPausa").value=""; $("fH").value=""; $("fM").value=""; $("fNota").value="";
   $("fErr").textContent=""; $("formTitle").textContent="Añadir jornada"; $("fSave").textContent="Guardar jornada";
   $("fCancel").classList.add("hide"); $("fDel").classList.add("hide"); $("fDel").textContent="Eliminar"; delArmed=false; renderARows(); renderPend();
-  renderGRows(); updateCalc();
+  renderGRows(); updateCalc(); formVis();
 }
 
 function editJornada(id){
@@ -1299,7 +1305,7 @@ function editJornada(id){
   $("fH").value=Math.floor(j.minutos/60); $("fM").value=j.minutos%60;
   $("fNota").value=j.nota||"";
   setModo(F.modo);
-  $("formTitle").textContent="Editar jornada"; $("fSave").textContent="Guardar cambios";
+  $("formTitle").textContent="Editar jornada"; $("fSave").textContent="Guardar cambios"; formVis();
   $("fCancel").classList.remove("hide"); $("fDel").classList.remove("hide");
   $("fErr").textContent="";
   renderGRows(); updateCalc();
@@ -2028,7 +2034,7 @@ function renderAjustes(){
 $("mesesList").addEventListener("click", e=>{ const r=e.target.closest("[data-mes]"); if(!r) return; const [y,m]=r.dataset.mes.split("-").map(Number); abrirResumenMes(y,m-1); });
 
 async function hacerCopia(){
-  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), planes:S.planes||[], planOculto:!!S.planOculto, jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas, pendientes:S.pendientes, hechos:S.hechos||[], ayudantes:S.ayudantes};
+  const data={app:"control-gildas", version:1, fecha:new Date().toISOString(), planes:S.planes||[], planOculto:!!S.planOculto, jornadas:S.jornadas, pagos:S.pagos, tipos:S.tipos, tiposArch:S.tiposArch, dibujos:S.dibujos, imagenes:S.imagenes, basesVistas:S.basesVistas, cubos:S.cubos, imgCubos:S.imgCubos, basesCubosVistas:S.basesCubosVistas, pendientes:S.pendientes, hechos:S.hechos||[], formManual:!!S.formManual, ayudantes:S.ayudantes};
   const txt=JSON.stringify(data,null,1), name=`gildas-copia-${today()}.json`;
   const d=await getDownloads();
   if(d){
@@ -2121,12 +2127,13 @@ function renderPend(){
   const enForm = F.dePend && (F.pendIds||[]).length;
   const hNota = enForm ? "✓ Ya están en la jornada de abajo. Al guardarla salen de aquí (y siguen contando en el plan)."
               : S.activo ? "Ya cuentan en el plan. Se guardan en la jornada al tocar «Terminar» en el cronómetro."
-              : "Ya cuentan en el plan. Cuando termines, pásalos a la jornada y guárdala.";
+              : S.formManual ? "Ya cuentan en el plan. Cuando termines, pásalos a la jornada y guárdala."
+              : "Ya cuentan en el plan. Se guardan en la jornada al tocar «Terminar» en el cronómetro.";
   const hs = H.length ? `<div class="hechos">
       <div class="turno"><h3>✓ Hechos <span class="tn">· ${cubosTxt(th)}</span></h3></div>
       <p class="sub" style="margin:0 0 10px">${hNota}</p>
       ${H.slice().sort((a,b)=>(a.dia+a.hora).localeCompare(b.dia+b.hora)).map(hechoRowHTML).join("")}
-      ${!S.activo&&!enForm?`<div class="actions" style="margin-top:6px"><button class="btn" id="pdFin" type="button" style="flex:1">Pasar ${cubosTxt(th)} a la jornada</button></div>`:""}
+      ${!S.activo&&!enForm&&S.formManual?`<div class="actions" style="margin-top:6px"><button class="btn" id="pdFin" type="button" style="flex:1">Pasar ${cubosTxt(th)} a la jornada</button></div>`:""}
     </div>` : "";
   el.innerHTML = `<div class="thead"><h2>Por hacer</h2>${pill}</div>
     <p class="sub" style="margin:4px 0 0">${sub}</p>
@@ -2733,6 +2740,16 @@ function renderPlanAjustes(){
     <div class="sub" style="margin-top:8px">${S.planOculto?"Ahora está oculto: no salen la pestaña «Plan» ni su tarjeta en Registrar.":"Ahora se ven la pestaña «Plan» y su tarjeta en Registrar."}</div>`;
   $("plTog").onclick=()=>{ S.planOculto=!S.planOculto; saveLocal(); aplicarPlanOculto(); renderPlanMini(); renderPlanAjustes(); toast(S.planOculto?"Plan oculto · no se ha borrado nada":"Plan visible otra vez"); };
 }
+function renderManAj(){
+  const el=$("manAj"); if(!el) return;
+  el.innerHTML=`<h2>Apuntar a mano</h2>
+    <p class="sub" style="margin-top:-6px">Al tocar «Terminar» en el cronómetro, la jornada se guarda sola. Activa esto solo si un día se te olvida cronometrar y quieres poner las horas a mano.</p>
+    <div class="actions" style="margin-top:0"><button class="btn${S.formManual?"":" ghost"}" id="manTog" type="button">${S.formManual?"Ocultar el formulario":"✎ Mostrar el formulario"}</button></div>
+    <div class="sub" style="margin-top:8px">${S.formManual?"Ahora se ve «Añadir jornada» en Registrar.":"Ahora está oculto. Para corregir una jornada, tócala en «Hoy» o en el día."}</div>`;
+  $("manTog").onclick=()=>{ S.formManual=!S.formManual; saveLocal(); formVis(); renderManAj(); renderPend();
+    if(S.formManual){ toast("Formulario a la vista en Registrar"); showView("registrar"); setTimeout(()=>$("formCard").scrollIntoView({behavior:"smooth"}),80); }
+    else toast("Formulario oculto"); };
+}
 /* ---------- render ---------- */
 function renderAll(){
   aplicarPlanOculto();
@@ -2740,7 +2757,7 @@ function renderAll(){
   if(view==="plan") renderPlan();
   if(view==="semana") renderSemana();
   if(view==="mes") renderMes();
-  if(view==="tipos"){ renderPlanAjustes(); renderTipos(); renderAjustes(); renderCubos(); renderGal(); renderAyudantes(); }
+  if(view==="tipos"){ renderManAj(); renderPlanAjustes(); renderTipos(); renderAjustes(); renderCubos(); renderGal(); renderAyudantes(); }
 }
 
 resetForm(); renderTimer(); renderAll(); setStatus();
