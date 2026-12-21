@@ -1,6 +1,6 @@
 // Gildeo – funciona sin conexión.
 // Al cambiar algo de la app, sube el número de versión para que los móviles la actualicen.
-const VERSION = "gildeo-v17";
+const VERSION = "gildeo-v18";
 const APP = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
   // La propia app: primero la red (para coger actualizaciones), si no hay conexión, la copia guardada.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req)
+      fetch(req, {cache: "no-cache"}) // pregunta siempre a GitHub si hay versión nueva
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
         .catch(() => caches.match(req).then(r => r || caches.match("index.html")))
     );
